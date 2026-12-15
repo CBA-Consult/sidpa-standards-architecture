@@ -9,9 +9,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 - Close **Gate 1 technical dispositions (`WP-4` v0.2.0 Sec. 6)** across `WG-1`, `WG-2`, and `WG-3` with participating reviewer authority, inspected evidence artefacts, and recorded dissent (including `SAR-UD-010`/`021` source-owner resolution) before applying post-Gate-1 updates to `SAR-ADR-003`–`005`, the Manifest v1.0 schema, `SAR-SPEC-001`–`005`, and `WP-5` test vectors (`SAR-TST-*`).
+- Obtain Founding Governance Authority resolutions on institutional governance prerequisites (`SAR-UD-002`, `SAR-UD-018` `D5`/`D9`, and `SAR-UD-022` `Model A` vs. `Model B` Charter comparison) separately from technical Gate 1 convergence.
 - Preserve separate Gate 1 (WG Technical Agreement), Gate 2 (Standards Council Endorsement), and Gate 3 (Board Ratification `D3`/`D4`) approval events ahead of any `Candidate Standard` promotion.
 - Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
 - Revisit document-generation automation once manifest/accounting semantics and conformance evidence stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.7.4-phase3.4+gov.1] - 2026-12-15 — Proposed Board Recruitment & Governance Evolution Framework *(Isolated Governance Track)*
+
+### Summary
+- Added a separate `Proposed` (`Draft`) institutional governance package under `00-institutional-governance/` (`SAR-GOV-002`–`004`), explicitly isolating **Model A** (`SRC-001` eight-seat Charter baseline) from **Model B** (`Proposed` nine-to-eleven voting Governors evolution) without altering the frozen `0.7.4-phase3.4` (`d40d9f1`) technical baseline or starting a new technical phase.
+
+### Added / Updated
+- **[SAR-GOV-002](./00-institutional-governance/SAR-GOV-002-board-recruitment-and-selection-framework.md):** *SIDPA Standards Foundation — Board Recruitment and Governor Selection Framework v1.0* (`Proposed` / `Draft`, distinct from [GOVERNANCE.md](./GOVERNANCE.md) `SAR-GOV-001`) covering institutional objectives, 11-domain competency targets, Model A (`C-01`–`C-08`) and separately identified Model B (`E-01`–`E-09`) profiles, eligibility/independence gates, nomination/appointment procedures, 100-point weighted scoring & evaluation matrix, structured interview prompts/anchors, three-wave staggered appointments, induction/annual review, and founding authority decisions.
+- **[SAR-GOV-003](./00-institutional-governance/SAR-GOV-003-board-composition-and-governance-evolution-options.md):** *Board Composition and Governance Evolution Options* comparing `Model A` vs. `Model B` vs. `11-seat` expansion, seat-by-seat transitions, `>66%` supermajority thresholds, and unresolved impacts on `SAR-UD-002`, `D5`, `D9` (`SAR-UD-018`), and `SAR-UD-022`.
+- **[SAR-GOV-004](./00-institutional-governance/SAR-GOV-004-governor-independence-and-conflict-policy.md):** *Governor Independence, Conflict-of-Interest and Institutional Safeguards Policy* establishing Independent Chair disqualifiers, interest disclosures, recusal triggers & denominator gap flagging, `Certification Division` / `Appeals Panel` firewall (`D5`), single-group/bloc/geographic/funding caps, staggered terms, and for-cause removal.
+- **[UNRESOLVED_DECISIONS.md](./00-institutional-governance/UNRESOLVED_DECISIONS.md) & [00-institutional-governance/README.md](./00-institutional-governance/README.md):** Logged `SAR-UD-022` (`Model A` 8-seat Charter vs. `Model B` 9–11 voting Governors) and indexed `SAR-GOV-002`–`004`.
+
+### Governance Safeguards Preserved
+- **Zero** modifications to `SRC-001`–`SRC-005`, `STANDARDS_REGISTER.md` (not registered as domain standards; `0` domain standards `Ratified`), or frozen technical baseline artefacts at `d40d9f1` (`WP-4`, `SAR-ADR-003`–`005`, `SAR-SPEC-001`–`005`, JSON Schemas, `SAR-TST-001`–`002` with `SAR-TST-002-03` **BLOCKED**).
+- No claim that the Foundation or `SMA` is legally constituted (`SAR-UD-002`, `D9`); `IOA` excluded (`D6`); document-generation automation deferred (`SAR-ADR-001`).
 
 ---
 
