@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sidpa.org/schemas/v1/idu-attestation-manifest.json",
+  "title": "SIDPA IDU Cryptographic Attestation Manifest (WP-2 Candidate Schema)",
+  "description": "Proposed Manifest v1.0 schema reconciling SRC-001 Sec. 5.2, SRC-002 Sec. 2.3, SAR-ADR-003 (0.3.0-proposed), and SAR-ADR-003-REV-001 Sec. 3 observations. Non-ratified WP-2 technical evidence artifact.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "run_context",
+    "model_provenance",
+    "hardware_attestation",
+    "payload_metrics",
+    "sla_and_pricing",
+    "security_signature"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spec_version", "authority"],
+      "properties": {
+        "spec_version": { "type": "string", "const": "1.0.0" },
+        "authority": { "type": "string", "const": "SIDPA Measurement Authority" }
+      }
+    },
+    "run_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "timestamp",
+        "provider_id",
+        "consumer_id",
+        "nonce",
+        "key_epoch",
+        "accounting_scope"
+      ],
+      "properties": {
+        "run_id": { "type": "string", "format": "uuid" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "provider_id": { "type": "string", "minLength": 1 },
+        "consumer_id": { "type": "string", "minLength": 1 },
+        "accounting_scope": { "type": "string", "minLength": 1 },
+        "nonce": { "type": "string", "pattern": "^[a-f0-9]{32,128}$" },
+        "key_epoch": { "type": "integer", "minimum": 1 },
+        "seq_no": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "model_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "model_version", "model_hash", "container_digest"],
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1 },
+        "model_version": { "type": "string", "minLength": 1 },
+        "model_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "container_digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    },
+    "hardware_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hardware_id",
+        "enclave_platform",
+        "measurement_profile_id",
+        "tcb_hash_alg",
+        "tcb_measurement"
+      ],
+      "properties": {
+        "hardware_id": { "type": "string", "minLength": 1 },
+        "enclave_platform": {
+          "type": "string",
+          "enum": ["AMD_SEV_SNP", "INTEL_TDX", "NVIDIA_CONFIDENTIAL_COMPUTE"]
+        },
+        "measurement_profile_id": {
+          "type": "string",
+          "enum": [
+            "sev-snp-launch-sha384-v1",
+            "tdx-mrtd-rtmr-sha384-v1",
+            "nvidia-cc-attestation-v1"
+          ]
+        },
+        "tcb_hash_alg": {
+          "type": "string",
+          "enum": ["SHA-256", "SHA-384"]
+        },
+        "tcb_measurement": {
+          "type": "string",
+          "pattern": "^0x[a-f0-9]{40,96}$"
+        },
+        "tdx_measurements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mrtd", "rtmr"],
+          "properties": {
+            "mrtd": { "type": "string", "pattern": "^0x[a-f0-9]{96}$" },
+            "rtmr": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": { "type": "string", "pattern": "^0x[a-f0-9]{96}$" }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "measurement_profile_id": { "const": "sev-snp-launch-sha384-v1" }
+            }
+          },
+          "then": {
+            "properties": {
+              "enclave_platform": { "const": "AMD_SEV_SNP" },
+              "tcb_hash_alg": { "const": "SHA-384" },
+              "tcb_measurement": { "pattern": "^0x[a-f0-9]{96}$" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "measurement_profile_id": { "const": "tdx-mrtd-rtmr-sha384-v1" }
+            }
+          },
+          "then": {
+            "required": ["tdx_measurements"],
+            "properties": {
+              "enclave_platform": { "const": "INTEL_TDX" },
+              "tcb_hash_alg": { "const": "SHA-384" },
+              "tcb_measurement": { "pattern": "^0x[a-f0-9]{96}$" }
+            }
+          }
+        }
+      ]
+    },
+    "payload_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_hash",
+        "output_hash",
+        "idu_gross_count",
+        "idu_net_count",
+        "waste_metrics"
+      ],
+      "properties": {
+        "input_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "output_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "idu_gross_count": { "type": "number", "minimum": 0 },
+        "idu_net_count": { "type": "number", "minimum": 0 },
+        "quality_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "idu_type": { "type": "string", "minLength": 1 },
+        "acceptance_profile_id": { "type": "string", "minLength": 1 },
+        "waste_metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "raw_tokens_generated",
+            "effective_tokens_delivered",
+            "waste_breakdown"
+          ],
+          "properties": {
+            "raw_tokens_generated": { "type": "integer", "minimum": 0 },
+            "effective_tokens_delivered": { "type": "integer", "minimum": 0 },
+            "cache_hit_flag": { "type": "boolean" },
+            "agent_loop_overhead_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+            "waste_breakdown": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["w_loop_tokens", "w_context_tokens", "w_spec_tokens"],
+              "properties": {
+                "w_loop_tokens": { "type": "integer", "minimum": 0 },
+                "w_context_tokens": { "type": "integer", "minimum": 0 },
+                "w_spec_tokens": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sla_and_pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sla_id", "price_index_ref", "attestation_ref"],
+      "properties": {
+        "sla_id": { "type": "string", "minLength": 1 },
+        "price_index_ref": { "type": "string", "minLength": 1 },
+        "attestation_ref": { "type": "string", "minLength": 1 }
+      }
+    },
+    "security_signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signer_key_id", "signature", "anchor_tx_id"],
+      "properties": {
+        "signer_key_id": { "type": "string", "minLength": 1 },
+        "signature": { "type": "string", "minLength": 1 },
+        "anchor_tx_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "required": ["lineage_schema_version", "accounting_regime"],
+      "properties": {
+        "lineage_schema_version": { "type": "string", "pattern": "^1\\.0\\.\\d+$" },
+        "accounting_regime": {
+          "type": "string",
+          "enum": ["REGIME_A_NO_MCP", "REGIME_B_WITH_MCP"]
+        },
+        "root_run_id": { "type": "string", "format": "uuid" },
+        "parent_run_id": { "type": ["string", "null"] },
+        "hop_index": { "type": "integer", "minimum": 0 },
+        "correlation_id": { "type": "string", "minLength": 1 },
+        "sub_manifests": { "type": "array" },
+        "mcp_events": { "type": "array" }
+      }
+    }
+  }
+}

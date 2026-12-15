@@ -8,10 +8,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Execute Phase 3.4 validation work packages (`WP-1` through `WP-5` in `05-assurance-and-certification/SAR-ASR-005-phase-3-4-standards-candidate-preparation-and-validation-spec.md`) subordinate to frozen `0.7.0-phase3` (`ba9aa27`).
+- Conduct documented **Cross-WG Convergence Review (`WP-4`)** reconciling `WP-1`, `WP-2`, and `WP-3` technical evidence across `SAR-ADR-003`–`005` and Manifest v1.0 field contract, ahead of `WP-5` test-vector updates (`SAR-TST-*`).
 - Preserve separate Gate 1 (WG Technical Agreement), Gate 2 (Standards Council Endorsement), and Gate 3 (Board Ratification `D3`/`D4`) approval events ahead of any `Candidate Standard` promotion.
 - Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
 - Revisit document-generation automation once manifest/accounting semantics and conformance evidence stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.7.2-phase3.4] - 2026-12-15 — Phase 3.4 Parallel WG Evidence Packages (WP-1, WP-2, WP-3)
+
+### Added
+- **Parallel Working-Group Technical Evidence (`05-assurance-and-certification/work-packages/`, `Proposed` — non-normative):**
+  - `WP-1-wg1-ipc-rc-cf-scip-evidence.md` (`WG-1`): `IPC` vs. `IPC_hw` disambiguation, `RC`/`AF`/`AV`/`CF` reconciliation options, `CF` vs. `SSI Adjustment` disjointness proof matrix, and `SCIP` empirical evidence gaps (`Control 6`).
+  - `WP-2-wg2-manifest-profiles-replay-evidence.md` & `WP-2-idu-attestation-manifest.schema.json` (`WG-2`): Platform `measurement_profile_id` specifications (`sev-snp-launch-sha384-v1`, structured TDX `MRTD`/`RTMR[0..3]`, provisional NVIDIA CC `SAR-UD-020`), legacy `40–63` hex registry procedure, `seq_no` `key_epoch` transition & late-arrival quarantine rules, and `draft/2020-12` JSON Schema validated via `jsonschema 4.26.0`.
+  - `WP-3-wg3-idu-waste-cost-reconciliation-evidence.md` (`WG-3`): `acceptance_profile_id` decision table, dimensional analysis of `W_tokens -> W_IDU` (`M1`/`M2` + anti-double-deduction proofs), forensic analysis of `SAR-UD-010` & `SAR-UD-021` (`H1`–`H3` hypotheses without guessing), and GL/OpEx non-duplication tie-out matrix.
+
+### Changed
+- Indexed `WP-1`–`WP-3` packages in `05-assurance-and-certification/README.md` while keeping `SAR-SPEC-001`–`005`, `SAR-TST-001`–`002` (`SAR-TST-002-03` blocked), `SAR-ADR-003`–`005`, `STANDARDS_REGISTER.md`, and `0.7.0-phase3` baseline artefacts unmodified.
 
 ---
 
