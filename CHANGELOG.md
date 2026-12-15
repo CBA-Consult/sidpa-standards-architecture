@@ -8,10 +8,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Apply approved Phase 1.1 quality review corrections (`F-01`–`F-14` in `05-assurance-and-certification/SAR-ASR-002-phase-1-1-source-baseline-quality-review.md`).
 - Confirm repository taxonomy/hierarchy alignment (`SAR-UD-017`) and ingest remaining referenced companion sources (`SIDPA Future Recommendations — Executive Summary`, `WEF energy-readiness mapping`) under `SAR-UD-016`.
-- Resolve open governance, formula, schema, and Board decisions (`SAR-UD-001`–`SAR-UD-019`).
+- Resolve open governance, formula, schema, and Board decisions (`SAR-UD-001`–`SAR-UD-020`).
 - Revisit document-generation automation once core architecture objects and approval gates stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.3.1] - 2026-12-15 — Phase 1.1 Source Baseline Remediation
+
+### Changed
+- **Controlled Remediation of Findings `F-01`–`F-14` (preserving `SAR-ASR-002` unmodified):**
+  - **Source Authority (`SOURCE_REGISTER.md`):** Added explicit authority distinction separating `SRC-001`–`SRC-003` (Phase 1 baseline inputs) from `SRC-004` (`Proposed` strategic roadmap).
+  - **Broken Identifiers & Relationship Direction (`F-07`, `F-08`, `F-09`, `F-10`):** Replaced retired `SAR-STD-051` and `SAR-REQ-021` in `SAR-APP-001` with `SAR-STD-041`, `SAR-STD-070`, `SAR-REQ-022`, `SAR-REQ-024`, and `SAR-REQ-026`; added `STD-32` alias annotations on `SAR-STD-022`; updated upward relationship direction in `METAMODEL.md`, `CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md`, and `03`–`07` domain objects from `satisfied_by` to `satisfies` with `Inferred (SAR requirement mapping grounded in SRC-*)` provenance.
+  - **Fidelity, Provenance & Accounting/Legal/Bankability Caveats (`F-01`–`F-06`):** Noted optional `quality_score` (`SRC-001` p. 11) in `SRC-001-sidpa-charter.md` and `SAR-SPEC-001`; noted yield numerator variants and added `SRC-004` Sec. 7.1 GAAP/IFRS non-recognition warning in `SAR-EVM-001`; updated `SRC-003 Sec. 01–04` provenance in `STANDARDS_REGISTER.md` and `SAR-EVM-001`; added `SRC-004` provenance plus non-bankability and legal-compliance disclaimers in `SAR-APP-001`.
+  - **Normative Language Qualification (`F-13`, `F-14`):** Added non-ratified qualification banners across `03`–`07` domain objects, qualified extracted `MUST`/`mandatory` statements as attributed source-derived text, and changed `"Year-1 Mandatory"` in `STANDARDS_REGISTER.md` to `SRC-001 Sec. 7.3 Year-1 Deliverable`.
+  - **Unresolved Decisions (`F-11`, `F-12`):** Expanded `SAR-UD-014` (`quality_score` vs. `V`/`U` linkage) and added `SAR-UD-020` (`NVIDIA_CONFIDENTIAL_COMPUTE` vs. `NVIDIA H100` hardware scope) in `UNRESOLVED_DECISIONS.md` and `TRACEABILITY_MODEL.md`.
 
 ---
 

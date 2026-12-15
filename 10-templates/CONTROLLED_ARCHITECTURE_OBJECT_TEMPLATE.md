@@ -46,7 +46,7 @@
 
 | Relationship | Target ID | Target Path | Provenance / Basis |
 | :--- | :--- | :--- | :--- |
-| `evidences` / `satisfied_by` | `<SRC-* / SAR-...>` | `<relative path>` | `<Explicit | Inferred>` |
+| `satisfies` / `specifies` | `<SAR-REQ-... / SAR-STD-...>` | `<relative path>` | `<Explicit | Inferred (SAR mapping)>` |
 | `specified_in` / `assured_by` | `<SAR-...>` | `<relative path>` | `<Explicit | Inferred>` |
 
 ---

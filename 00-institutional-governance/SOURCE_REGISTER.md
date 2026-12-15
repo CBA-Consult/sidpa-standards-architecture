@@ -19,6 +19,8 @@ This register records all authoritative external, consortium, and strategic sour
 
 ## 2. Registered Sources
 
+> **Authority Distinction (`SRC-001`–`SRC-003` vs. `SRC-004`):** `SRC-001`, `SRC-002`, and `SRC-003` are the three foundational Phase 1 baseline-ingestion inputs (`Source-Extracted`, unratified). `SRC-004` (*Master Architecture & Standards Roadmap v2.0*, CBa Consult) is an explicitly declared **strategic proposal (`Proposed`)** that interprets, critiques, and proposes extensions to `SRC-001`–`SRC-003`. `SRC-004` is **not** interchangeable with `SRC-001`–`SRC-003` and creates no new baseline or normative requirements.
+
 | Source ID | Title | Format / Pages | Issuing Entity / Author | Source Epistemic Status | Ingestion Record |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `SRC-001` | *Consortium Charter of the SIDPA Standards Foundation: Institutional Governance, Operational Tracks, and Standardization Protocols* | DOCX (17 pages) | SIDPA Standards Foundation / SIDPA Measurement Authority (SMA) | `Source-Extracted` (Consortium Baseline Input — Unratified) | [SRC-001-sidpa-charter.md](./sources/SRC-001-sidpa-charter.md) |

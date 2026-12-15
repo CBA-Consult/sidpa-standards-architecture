@@ -86,7 +86,7 @@
     - `model_hash`, `container_digest`, `input_hash`, `output_hash`: `^sha256:[a-f0-9]{64}$`
     - `tcb_measurement`: `^0x[a-f0-9]{40,96}$`
     - `enclave_platform`: enum `["AMD_SEV_SNP", "INTEL_TDX", "NVIDIA_CONFIDENTIAL_COMPUTE"]`
-    - `payload_metrics` requires `["input_hash", "output_hash", "idu_gross_count", "idu_net_count", "waste_metrics"]`
+    - `payload_metrics` requires `["input_hash", "output_hash", "idu_gross_count", "idu_net_count", "waste_metrics"]` (and also defines `"quality_score"` as an optional `number` property in `[0.0, 1.0]` on p. 11)
     - `waste_metrics` requires `["raw_tokens_generated", "effective_tokens_delivered", "waste_breakdown"]` (`w_loop_tokens`, `w_context_tokens`, `w_spec_tokens`).
 - **Section 5.3 — GAAP-Aligned Intelligence Accounting Framework (IAF) (p. 13):**
   - Ledger 1 — Capacity (`IPC`), Ledger 2 — Delivery (`IDU`), Ledger 3 — Value (`Intelligence Yield`).

@@ -72,6 +72,8 @@ Requirement (SAR-REQ) ──satisfied_by──► Standard (SAR-STD) ◄──go
                                              └──► [applied_in]   ──► Market / Institutional Application (SAR-APP)
 ```
 
+> **Directionality Rule:** Downstream objects (`02`–`07`) pointing *upward* to a requirement (`SAR-REQ-*`) use `satisfies` (the inverse of `satisfied_by`). Never use `satisfied_by` from a downstream object toward a requirement.
+
 ---
 
 ## 5. Boundary & Anti-Drift Rules
