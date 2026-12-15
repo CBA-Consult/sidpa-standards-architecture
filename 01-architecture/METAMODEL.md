@@ -4,7 +4,8 @@
 | :--- | :--- |
 | **Document ID** | `SAR-ARC-MM-001` |
 | **Classification** | `Repository Structural Baseline` |
-| **Version** | `0.2.0` |
+| **Version** | `0.3.0` |
+| **Owner / Working Group** | `Architecture Authority` |
 | **Last Updated** | `2026-12-15` |
 | **Template Reference** | [10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md](../10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md) |
 
@@ -27,6 +28,7 @@ This metamodel defines the canonical object types, identifiers, metadata attribu
 | `SAR-SPEC` | Technical Specification | `03-technical-specifications/` | Detailed protocol, schema, interface, or conformance specifications. |
 | `SAR-EVM` | Data & Evidence Object | `04-data-and-evidence-model/` | Canonical data models, ledger structures, evidence schemas, and provenance definitions. |
 | `SAR-ASR` | Assurance / Certification Object | `05-assurance-and-certification/` | Audit criteria, conformance tiers, reconciliation workflows, canary probes, and verification protocols. |
+| `SAR-TST` | Test Case / Conformance Test Vector | `05-assurance-and-certification/tests/` | Executable test cases, deterministic test vectors, expected outcomes, evidence acceptance criteria, and cross-provider interoperability checks. |
 | `SAR-IMP` | Implementation Pattern | `06-implementation-architecture/` | Reference architectures, telemetry pipelines, MCP boundaries, and integration blueprints. |
 | `SAR-APP` | Market / Institutional Profile | `07-market-and-institutional-applications/` | Pricing tiers, transfer pricing, project finance underwriting, and regulatory alignment profiles. |
 | `SAR-REQ` | Traceable Requirement | `08-traceability/` | Normative or institutional requirement linked to sources, standards, and verification. |
@@ -67,12 +69,15 @@ Requirement (SAR-REQ) ──satisfied_by──► Standard (SAR-STD) ◄──go
                                              │
                                              ├──► [specified_in] ──► Technical Specification (SAR-SPEC)
                                              ├──► [evidenced_by] ──► Data & Evidence Model (SAR-EVM)
-                                             ├──► [assured_by]   ──► Assurance & Certification (SAR-ASR)
+                                             ├──► [assured_by]   ──► Assurance & Controls (SAR-ASR)
+                                             │                             │
+                                             │                             ▼  [verified_by]
+                                             │                       Test Case & Vectors (SAR-TST) ──► Evidence Acceptance
                                              ├──► [realized_by]  ──► Implementation Architecture (SAR-IMP)
                                              └──► [applied_in]   ──► Market / Institutional Application (SAR-APP)
 ```
 
-> **Directionality Rule:** Downstream objects (`02`–`07`) pointing *upward* to a requirement (`SAR-REQ-*`) use `satisfies` (the inverse of `satisfied_by`). Never use `satisfied_by` from a downstream object toward a requirement.
+> **Directionality Rule:** Downstream objects (`02`–`07`) pointing *upward* to a requirement (`SAR-REQ-*`) use `satisfies` (the inverse of `satisfied_by`). Test artefacts (`SAR-TST-*`) pointing upward to specifications, controls, or requirements use `verifies` (the inverse of `verified_by`). Never invert `satisfied_by` or `verified_by` upward.
 
 ---
 

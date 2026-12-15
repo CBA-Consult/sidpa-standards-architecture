@@ -8,9 +8,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Resolve blocking governance, schema, formula, and taxonomy decisions (`SAR-UD-001`–`SAR-UD-020`, `D1`–`D9`) via formal ADRs (`SAR-ADR-002+`) before advancing domain candidates.
+- Execute Workstream A resolution ADRs (`SAR-ADR-003+`) closing `[PROVISIONAL]` tags on `SAR-UD-008`–`014`, `017`, `018` (`D1`–`D9`), and `020` ahead of the Phase 3 Standards Candidate Readiness Review.
 - Ingest remaining referenced companion sources (`SIDPA Future Recommendations — Executive Summary`, `WEF energy-readiness mapping`) under `SAR-UD-016` once supplied.
 - Revisit document-generation automation once architecture objects, ownership, and approval gates are stabilized (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.5.0-phase3] - 2026-12-15 — Phase 3 Architecture Decisions, SAR-TST Extension & Standalone Spec Package
+
+### Added
+- **Architecture Decision (`09-architecture-decisions/SAR-ADR-002.md`):**
+  - Defined Phase 3 Scope and Sequencing with parallel **Workstream A** (decisions & standalone normative specs) and **Workstream B** (`SAR-TST` verification architecture), provisional drafting guardrails, and the Standards Candidate Readiness convergence gate.
+- **`SAR-TST` Metamodel & Template Extension (`01-architecture/`, `10-templates/`):**
+  - Extended `METAMODEL.md` (`0.3.0`) with `SAR-TST` (`Test Case / Conformance Test Vector`), `verified_by` / `verifies` relationships, and end-to-end `requirements -> standards -> specifications -> controls -> tests -> evidence` linkage.
+  - Added `10-templates/CONFORMANCE_TEST_CASE_AND_VECTOR_TEMPLATE.md`.
+- **Standalone Provisional Normative Spec Drafts (`03-technical-specifications/`, `Draft` — non-ratified):**
+  - `SAR-SPEC-002-ipc-specification-v1.md` (`IPC Specification v1.0`, `STD-10`)
+  - `SAR-SPEC-003-idu-specification-v1.md` (`IDU Specification v1.0`, `STD-30`)
+  - `SAR-SPEC-004-iaf-standard-101-enclave-admissibility.md` (`IAF Standard 101`, `STD-20`)
+  - `SAR-SPEC-005-iaf-standard-102-manifest-signature-gate.md` (`IAF Standard 102`, `STD-21`)
+- **Initial Executable Conformance Test Vectors (`05-assurance-and-certification/tests/`, `Proposed` `Draft`):**
+  - `SAR-TST-001-iaf-101-102-enclave-and-manifest-gates.md`
+  - `SAR-TST-002-ipc-idu-waste-reconciliation-vectors.md`
+
+### Changed
+- Updated `02-standards-catalogue/STANDARDS_REGISTER.md`, `08-traceability/TRACEABILITY_MODEL.md`, `03-technical-specifications/README.md`, `05-assurance-and-certification/README.md`, `09-architecture-decisions/README.md`, and `10-templates/README.md` to link Phase 3 deliverables while keeping zero domain standards marked `Ratified`.
 
 ---
 

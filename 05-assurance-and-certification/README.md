@@ -4,13 +4,18 @@
 | :--- | :--- |
 | **Domain Code** | `05` |
 | **Classification** | `Repository Structural Baseline` (Directory) / `Source-Extracted` & `Proposed` (Contents) |
-| **Object Prefix** | `SAR-ASR` |
+| **Object Prefixes** | `SAR-ASR`, `SAR-TST` |
 | **Owner** | `Certification Division` |
 
 ---
 
 ## Contents
 
+### Assurance & Assessment Records (`SAR-ASR-*`)
 - [SAR-ASR-001: SMA Conformance Tiers, Audit Workflows, Circuit-Breakers & Canary Probes](./SAR-ASR-001-conformance-tiers-and-audit-controls.md) (`Source-Extracted`)
 - [SAR-ASR-002: Phase 1.1 Source Baseline Quality Review & Proposed Corrections](./SAR-ASR-002-phase-1-1-source-baseline-quality-review.md) (`Proposed` Immutable Review Record)
-- [SAR-ASR-003: Phase 2 Architecture Baseline Consolidation and Readiness Assessment](./SAR-ASR-003-phase-2-architecture-baseline-consolidation-and-readiness-assessment.md) (`Proposed` Consolidation & Readiness Assessment)
+- [SAR-ASR-003: Phase 2 Architecture Baseline Consolidation and Readiness Assessment](./SAR-ASR-003-phase-2-architecture-baseline-consolidation-and-readiness-assessment.md) (`Proposed` Immutable Consolidation Assessment)
+
+### Conformance Test Cases & Test Vectors (`SAR-TST-*`)
+- [SAR-TST-001: Conformance Test Cases & Vectors for IAF Standard 101 & 102 Gates](./tests/SAR-TST-001-iaf-101-102-enclave-and-manifest-gates.md) (`Proposed` `Draft`)
+- [SAR-TST-002: Conformance Test Vectors for IPC, IDU, Waste Isolation & Circuit-Breakers](./tests/SAR-TST-002-ipc-idu-waste-reconciliation-vectors.md) (`Proposed` `Draft`)
