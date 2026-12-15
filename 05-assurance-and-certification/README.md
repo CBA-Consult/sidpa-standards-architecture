@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Domain Code** | `05` |
 | **Classification** | `Repository Structural Baseline` (Directory) / `Source-Extracted` & `Proposed` (Contents) |
-| **Object Prefixes** | `SAR-ASR`, `SAR-TST` |
+| **Object Prefixes** | `SAR-ASR`, `SAR-TST`, `SAR-TER` |
 | **Owner** | `Certification Division` |
 
 ---
@@ -15,6 +15,7 @@
 - [SAR-ASR-001: SMA Conformance Tiers, Audit Workflows, Circuit-Breakers & Canary Probes](./SAR-ASR-001-conformance-tiers-and-audit-controls.md) (`Source-Extracted`)
 - [SAR-ASR-002: Phase 1.1 Source Baseline Quality Review & Proposed Corrections](./SAR-ASR-002-phase-1-1-source-baseline-quality-review.md) (`Proposed` Immutable Review Record)
 - [SAR-ASR-003: Phase 2 Architecture Baseline Consolidation and Readiness Assessment](./SAR-ASR-003-phase-2-architecture-baseline-consolidation-and-readiness-assessment.md) (`Proposed` Immutable Consolidation Assessment)
+- [SAR-ASR-004: Phase 3.3 Interface-Consistency Review (`SAR-ADR-003`, `SAR-ADR-004`, `SAR-ADR-005`)](./SAR-ASR-004-phase-3-3-interface-consistency-review.md) (`Proposed` Cross-ADR Interface Matrix & Mathematical Consistency Review)
 
 ### Conformance Test Cases & Test Vectors (`SAR-TST-*`)
 - [SAR-TST-001: Conformance Test Cases & Vectors for IAF Standard 101 & 102 Gates](./tests/SAR-TST-001-iaf-101-102-enclave-and-manifest-gates.md) (`Proposed` `Draft`)

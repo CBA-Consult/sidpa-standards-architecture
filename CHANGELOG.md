@@ -8,10 +8,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Reconcile and close working-group reviews on `SAR-ADR-003` (`D4`), `SAR-ADR-004` (`D3`), and `SAR-ADR-005` (`STD-32`), including `WG-2`/`WG-3`/Standards Council/Board sign-offs (`SAR-ADR-003-REVIEW-AND-CLOSURE-RECORD.md`).
-- Conduct an independent specification and test-design review ensuring every normative requirement has a specification, test design (`SAR-TST`), execution-record format (`SAR-TER`), and assessment path (`SAR-ASR`) before promoting any specification to `Candidate Standard`.
+- Resolve remaining `WG-1`, `WG-2`, `WG-3`, Standards Council, and Board (`D3`, `D4`) approvals on `SAR-ADR-003`, `SAR-ADR-004`, and `SAR-ADR-005`, closing the interface sync items in `SAR-ASR-004`.
+- Evaluate the proposed common `Intelligence Execution Event` model (`SAR-ASR-004` Sec. 5) before extending the metamodel or creating `SAR-ADR-006`.
+- Update test vectors (`SAR-TST-001`, `SAR-TST-002`) **only after** manifest, `acceptance_profile_id`, and waste-conversion semantics are formally agreed (`SAR-TST-002-03` remains blocked).
+- Conduct an independent specification and test-design review before promoting any specification to `Candidate Standard`.
 - Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
 - Revisit document-generation automation once manifest/accounting semantics and conformance evidence stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.7.0-phase3] - 2026-12-15 — Phase 3.3 Interface-Consistency Review & ADR-004/005 Hardening
+
+### Added
+- **Phase 3.3 Interface-Consistency Review (`05-assurance-and-certification/SAR-ASR-004-phase-3-3-interface-consistency-review.md`):**
+  - Consolidated cross-ADR interface matrix (`SAR-ADR-003` ↔ `SAR-ADR-004` ↔ `SAR-ADR-005`), common working definitions (execution, lineage, waste, cost attribution), Manifest v1.0 required/conditional/optional field classification, mathematical consistency audit, and an evaluation-only `Intelligence Execution Event` taxonomy (`Not Added to Baseline`).
+
+### Changed
+- **`SAR-ADR-004` (`09-architecture-decisions/SAR-ADR-004.md`, `0.2.0-proposed`):**
+  - Added version-controlled `acceptance_profile_id` with explicit fallback/failure rules when `quality_score` is absent/unavailable/N/A; added `W_tokens -> W_IDU` calibration method, reporting window, effective-token basis, and anti-double-deduction rules; separated `CF` vs. `SSI Adjustment` measurement inputs; preserved `RC`/`CF` source alternatives for `WG-1`; and defined mutually exclusive Yield denominator cost categories.
+- **`SAR-ADR-005` (`09-architecture-decisions/SAR-ADR-005.md`, `0.2.0-proposed`):**
+  - Added 5 parent-child lineage DAG invariants (single-root, acyclicity, cryptographic binding, deduplication, completeness); explicitly opened `Omega` aggregation rules pending pilot data; separated `READ_ONLY` vs. `STATE_CHANGING` MCP operations requiring verifiable postcondition and rollback state-restoration evidence; and added 6-part `External Execution Cost` attribution & GL reconciliation rules.
+- Updated `05-assurance-and-certification/README.md` and `09-architecture-decisions/README.md` (preserving `SAR-TST-001`/`002` unmodified and `SAR-TST-002-03` blocked).
 
 ---
 
