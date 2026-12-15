@@ -8,7 +8,7 @@
 | **Target Standard(s)** | `SAR-STD-010` (`STD-10`), `SAR-STD-030` (`STD-30`), `SAR-STD-031` (`STD-31`) |
 | **Target Specification(s)** | [SAR-SPEC-002](../../03-technical-specifications/SAR-SPEC-002-ipc-specification-v1.md), [SAR-SPEC-003](../../03-technical-specifications/SAR-SPEC-003-idu-specification-v1.md) |
 | **Source Provenance** | `SRC-001` Sec. 5.1, 5.4 (pp. 8–9, 14), Sec. 6.1 (p. 15); `SRC-002` Sec. 3.2–3.4, 4.3 (pp. 8–11, 13–14); `SRC-003` Sec. 02 (p. 1) |
-| **Version** | `0.1.1` |
+| **Version** | `0.1.2` |
 | **Owner / Working Group** | `Certification Division`, `WG-1 (SCIP)`, & `WG-3 (IAF)` |
 | **Last Updated** | `2026-12-15` |
 | **Governing ADR / Policy** | [SAR-ADR-002](../../09-architecture-decisions/SAR-ADR-002.md) |
@@ -98,12 +98,15 @@
   "total_input_cost_usd": 200000.0,
   "branch_a_src001_gross_idus": 308642.0,
   "branch_a_src001_waste_idus": 58642.0,
+  "branch_b_src002_gross_idus": 288000.0,
   "branch_b_src002_waste_idus": 38000.0,
   "expected_net_idus_delivered": 250000.0
 }
 ```
 - **Expected Deterministic Output (`Provisional`):**
-  - Both source examples yield `net_idus_delivered = 250,000`, `unit_cost_usd_per_idu = 0.00080`, and `intelligence_yield = 1.25 net IDUs / $1.00`.
+  - Branch A (`SRC-001` p. 14): `308,642 - 58,642 = 250,000` net IDUs.
+  - Branch B (`SRC-002` pp. 11, 14): `288,000 - 38,000 = 250,000` net IDUs (`288,000` is the implied gross IDU volume corresponding to `250,000` net + `38,000` waste in `SRC-002` Sec. 3.4).
+  - Both source branches yield `unit_cost_usd_per_idu = 0.00080` and `intelligence_yield = 1.25 net IDUs / $1.00`.
   - `[PROVISIONAL — PENDING SAR-UD-010]`: Cannot pass final automated reconciliation until `SRC-001` (`308,642 - 58,642`) vs. `SRC-002` (`288,000 - 38,000` / `$38,000` `SIA-J03`) is formally reconciled by `WG-3`.
 
 ---

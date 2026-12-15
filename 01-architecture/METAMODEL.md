@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Document ID** | `SAR-ARC-MM-001` |
 | **Classification** | `Repository Structural Baseline` |
-| **Version** | `0.3.1` |
+| **Version** | `0.3.2` |
 | **Owner / Working Group** | `Architecture Authority` |
 | **Last Updated** | `2026-12-15` |
 | **Template Reference** | [10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md](../10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md) |
@@ -48,7 +48,7 @@ Every controlled architecture object MUST declare a metadata block containing:
 3. **Classification**:
    - `Structural Baseline` — Repository structure, metamodel, templates, and SAR governance mechanics only.
    - `Source-Extracted` — Faithfully extracted from registered sources (`SRC-*`); candidate/non-ratified.
-   - `Ratified` — Formally approved SIDPA domain standard (>66% Board of Governors supermajority + multi-cloud interoperability per `SRC-001` Sec. 6.1).
+   - `Ratified` — Reserved for formally approved SIDPA domain standards. Per the source-extracted Charter governance rule (`SRC-001` Sec. 6.1, p. 15), ratification requires multi-cloud ($\ge 2$ environments) interoperability and $>66\%$ Board of Governors supermajority approval; this rule remains source-extracted until the Foundation formally constitutes and adopts its governance arrangements (`SAR-UD-002`).
    - `Proposed` — Author-proposed extension or candidate not yet grounded in a ratified decision.
    - `Unresolved` — Explicitly flagged gap, ambiguity, or conflict requiring governance resolution.
    - `Deprecated` / `Superseded` / `Archived` — Lifecycle retirement states preserved in `99-archive/`.

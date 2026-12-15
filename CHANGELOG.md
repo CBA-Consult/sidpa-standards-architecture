@@ -8,10 +8,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Review and approve `SAR-ADR-003` (Manifest v1.0 Schema Reconciliation, `D4`), then author `SAR-ADR-004` (`IPC`/`IDU`/`W` definitions, `D3`) and `SAR-ADR-005` (Agent/Sub-Agent/MCP accounting boundary, `STD-32`).
-- Conduct independent conformance-design review before promoting any specification to `Candidate Standard`.
+- Obtain `WG-2` / `WG-3` review and Board `D4` resolution on `SAR-ADR-003` (`SAR-ADR-003-REVIEW-AND-CLOSURE-RECORD.md`).
+- Prepare `SAR-ADR-004` (`IPC`, `IDU`, validity, waste units & numerical reconciliation — `D3`) and `SAR-ADR-005` (Agent/Sub-Agent/MCP accounting boundary & `lineage` — `STD-32`).
+- Run an independent specification and test-design review before promoting any specification to `Candidate Standard`.
 - Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
-- Revisit document-generation automation once architecture objects, ownership, and approval gates are stabilized (deferred per `SAR-ADR-001`).
+- Revisit document-generation automation once manifest/accounting semantics and conformance evidence stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.5.3-phase3] - 2026-12-15 — SAR-ADR-003 Review & Closure Record and Technical Clarifications
+
+### Added
+- **ADR-003 Review & Closure Record (`09-architecture-decisions/SAR-ADR-003-REVIEW-AND-CLOSURE-RECORD.md`):**
+  - Documented disposition of the four technical review findings (digest algorithm/platform profile binding, replay uniqueness/ordering/skew/rejection rules, explicit deferral of `lineage` semantics to `SAR-ADR-005`, and `SAR-TST-002-03` gross IDU completeness), `WG-2`/`WG-3` review checklist, and explicit `Proposed / Open — Awaiting D4` status.
+
+### Changed
+- **Manifest Reconciliation Proposal (`09-architecture-decisions/SAR-ADR-003.md`, `0.2.0-proposed`):**
+  - Added `tcb_hash_alg` platform digest profile mapping, replay uniqueness/ordering/skew/rejection rules, and explicit deferral of normative `lineage` semantics to `SAR-ADR-005` while keeping status strictly `Proposed`.
+- **Conformance Test Vector (`05-assurance-and-certification/tests/SAR-TST-002-ipc-idu-waste-reconciliation-vectors.md`, `0.1.2`):**
+  - Added `"branch_b_src002_gross_idus": 288000.0` explicitly to `SAR-TST-002-03` so both reconciliation branches are deterministically reproducible.
+- **Charter Governance Attribution (`01-architecture/METAMODEL.md`, `GOVERNANCE.md`):**
+  - Clarified that the `>66%` Board supermajority + multi-cloud interoperability rule (`SRC-001` Sec. 6.1) is a `Source-Extracted` Charter governance rule pending formal institutional constitution (`SAR-UD-002`).
 
 ---
 

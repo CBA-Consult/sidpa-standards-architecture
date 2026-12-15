@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Document ID** | `SAR-GOV-001` |
 | **Classification** | `Repository Structural Baseline` (SAR Rules) / Open institutional items tracked in `UNRESOLVED_DECISIONS.md` |
-| **Version** | `0.2.0` |
+| **Version** | `0.2.1` |
 | **Effective Date** | `2026-12-15` |
 | **Authority** | Repository Maintainers (Structural Rules) / SIDPA Board of Governors per `SRC-001` Sec. 3.1 *(formal Charter ratification pending — see `SAR-UD-002`)* |
 
@@ -36,8 +36,8 @@ All documents and controlled objects inside the SAR MUST carry an explicit class
    - MUST distinguish **explicitly stated** content from any **inferred** architectural linkage.
    - Remains non-ratified (`Candidate`) until formally approved under Section 3.
 3. **Formally Ratified SIDPA Domain Standard (`Ratified`)**
-   - Reserved strictly for domain standards that have completed multi-party interoperability testing across at least two independent cloud environments and received a **>66% supermajority approval from the Board of Governors** per `SRC-001` Sec. 6.1 (p. 15).
-   - **Phase 1 Rule:** Zero domain standards are marked `Ratified` during Phase 1 Source Baseline Ingestion.
+   - Reserved strictly for domain standards approved after formal institutional governance is constituted. Under the **source-extracted Charter governance rule** (`SRC-001` Sec. 6.1, p. 15), ratification requires multi-party interoperability testing across $\ge 2$ independent cloud environments and $>66\%$ supermajority approval from the Board of Governors; referencing this Charter rule does **not** imply the Foundation's governance bodies are already constituted (`SAR-UD-002`).
+   - **Current Status:** Zero domain standards are marked `Ratified`.
 
 ### 2.2 Proposals & Unresolved Decisions
 
@@ -58,9 +58,9 @@ All documents and controlled objects inside the SAR MUST carry an explicit class
 
 ---
 
-## 3. Institutional Governance Architecture (`SRC-001` Sec. 3)
+## 3. Institutional Governance Architecture (`Source-Extracted` Charter Model — `SRC-001` Sec. 3)
 
-Per `SRC-001` (pp. 4–7), the SIDPA Standards Foundation (operating through the **SIDPA Measurement Authority (SMA)**) separates oversight, specification drafting, and compliance verification across a tri-partite structure:
+Per `SRC-001` (pp. 4–7), the proposed Consortium Charter specifies that the SIDPA Standards Foundation (operating through the **SIDPA Measurement Authority (SMA)**) separates oversight, specification drafting, and compliance verification across a tri-partite structure *(these Charter bodies are recorded as `Source-Extracted` governance design pending formal institutional constitution under `SAR-UD-002`)*:
 
 | Body | Source Basis | Charter Role |
 | :--- | :--- | :--- |
