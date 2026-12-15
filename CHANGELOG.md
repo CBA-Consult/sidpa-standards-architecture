@@ -8,9 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Apply approved Phase 1.1 quality review corrections (`F-01`–`F-14` in `05-assurance-and-certification/SAR-ASR-002-phase-1-1-source-baseline-quality-review.md`).
 - Confirm repository taxonomy/hierarchy alignment (`SAR-UD-017`) and ingest remaining referenced companion sources (`SIDPA Future Recommendations — Executive Summary`, `WEF energy-readiness mapping`) under `SAR-UD-016`.
 - Resolve open governance, formula, schema, and Board decisions (`SAR-UD-001`–`SAR-UD-019`).
 - Revisit document-generation automation once core architecture objects and approval gates stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.3.1-review] - 2026-12-15 — Phase 1.1 Source Baseline Quality Review
+
+### Added
+- **Controlled Quality Review Report (`05-assurance-and-certification/`):**
+  - Added `SAR-ASR-002-phase-1-1-source-baseline-quality-review.md` (`Proposed`) auditing commit `077d600` across fidelity, provenance, ID/cross-reference consistency, explicit-vs-inferred separation, unresolved-decision completeness, and normative language, logging proposed corrections `F-01`–`F-14` without rewriting existing baseline files.
 
 ---
 
