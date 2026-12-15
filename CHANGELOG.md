@@ -8,12 +8,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Resolve remaining `WG-1`, `WG-2`, `WG-3`, Standards Council, and Board (`D3`, `D4`) approvals on `SAR-ADR-003`, `SAR-ADR-004`, and `SAR-ADR-005`, closing the interface sync items in `SAR-ASR-004`.
-- Evaluate the proposed common `Intelligence Execution Event` model (`SAR-ASR-004` Sec. 5) before extending the metamodel or creating `SAR-ADR-006`.
-- Update test vectors (`SAR-TST-001`, `SAR-TST-002`) **only after** manifest, `acceptance_profile_id`, and waste-conversion semantics are formally agreed (`SAR-TST-002-03` remains blocked).
-- Conduct an independent specification and test-design review before promoting any specification to `Candidate Standard`.
+- Execute Phase 3.4 validation work packages (`WP-1` through `WP-5` in `05-assurance-and-certification/SAR-ASR-005-phase-3-4-standards-candidate-preparation-and-validation-spec.md`) subordinate to frozen `0.7.0-phase3` (`ba9aa27`).
+- Preserve separate Gate 1 (WG Technical Agreement), Gate 2 (Standards Council Endorsement), and Gate 3 (Board Ratification `D3`/`D4`) approval events ahead of any `Candidate Standard` promotion.
 - Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
 - Revisit document-generation automation once manifest/accounting semantics and conformance evidence stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.7.1-phase3.4] - 2026-12-15 — Phase 3.4 Execution Specification (SAR-ASR-005)
+
+### Added
+- **Phase 3.4 Validation Work Programme (`05-assurance-and-certification/SAR-ASR-005-phase-3-4-standards-candidate-preparation-and-validation-spec.md`, `Proposed`):**
+  - Defined controlled validation specification subordinate to frozen `0.7.0-phase3` (`ba9aa27`) covering 5 work packages (`WP-1` `WG-1`, `WP-2` `WG-2`, `WP-3` `WG-3`, `WP-4` Cross-WG, `WP-5` Verification), 6 retained controls (including failure-escalation control requiring recorded findings/`SAR-UD-*` rather than silent defaults), separated Gate 1/2/3 approval events, Standards Candidate Readiness exit criteria, and execution sequence.
+  - Preserved `SAR-ADR-003`–`005`, `SAR-SPEC-001`–`005`, and `SAR-TST-001`–`002` unmodified (`SAR-TST-002-03` remains blocked; zero domain standards ratified).
 
 ---
 
