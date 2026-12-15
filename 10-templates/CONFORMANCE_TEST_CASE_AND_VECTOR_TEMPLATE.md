@@ -1,6 +1,7 @@
 # Conformance Test Case & Test Vector Template (`SAR-TST`)
 
 > **Instructions:** Copy this template when creating a new conformance test suite or test vector pack under `05-assurance-and-certification/tests/`. Replace bracketed placeholders (`<...>`) and preserve `[PROVISIONAL — PENDING SAR-UD-NNN]` tags on any unratified or disputed parameters per [SAR-ADR-002](../09-architecture-decisions/SAR-ADR-002.md).
+> **Separation Rule:** `SAR-TST` records **test design, thresholds, and expected results** only. Never record run-specific results here (use `SAR-TER` via [TEST_EXECUTION_RECORD_TEMPLATE.md](./TEST_EXECUTION_RECORD_TEMPLATE.md)) or certification verdicts (use `SAR-ASR`). Presence of a threshold in a `SAR-TST` vector does **not** make it a ratified standard.
 
 ---
 

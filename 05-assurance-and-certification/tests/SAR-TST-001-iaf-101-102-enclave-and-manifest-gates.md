@@ -8,7 +8,7 @@
 | **Target Standard(s)** | `SAR-STD-020` (`STD-20`), `SAR-STD-021` (`STD-21`) |
 | **Target Specification(s)** | [SAR-SPEC-004](../../03-technical-specifications/SAR-SPEC-004-iaf-standard-101-enclave-admissibility.md), [SAR-SPEC-005](../../03-technical-specifications/SAR-SPEC-005-iaf-standard-102-manifest-signature-gate.md) |
 | **Source Provenance** | `SRC-001` Sec. 5.2 (pp. 10–12), Sec. 6.1 (p. 15); `SRC-002` Sec. 2.1–2.3 (pp. 4–7), Sec. 3.2 (p. 9), Sec. 4.3 (p. 13) |
-| **Version** | `0.1.0` |
+| **Version** | `0.1.1` |
 | **Owner / Working Group** | `Certification Division` & `WG-2 (SSI)` |
 | **Last Updated** | `2026-12-15` |
 | **Governing ADR / Policy** | [SAR-ADR-002](../../09-architecture-decisions/SAR-ADR-002.md) |
@@ -18,10 +18,21 @@
 ## 1. Verification Scope & Provisional Dependencies
 
 - **Scope:** Verifies hardware TEE TCB admissibility (`IAF Standard 101` / `SAR-SPEC-004`) and cryptographic Execution Manifest signature & schema admission (`IAF Standard 102` / `SAR-SPEC-005`) before posting to Ledgers 1, 2, or 3.
+- **Test Design vs. Execution Separation:** `SAR-TST-001` defines **test design and expected vectors only**; observed run results and evidence hashes belong in `SAR-TER-*` records ([TEST_EXECUTION_RECORD_TEMPLATE.md](../../10-templates/TEST_EXECUTION_RECORD_TEMPLATE.md)), and conformance evaluations belong in `SAR-ASR-*` assessments.
 - **Cross-Provider Interoperability Scope (`SRC-001` Sec. 6.1, p. 15):** Must execute identically across at least two independent cloud/enclave environments (e.g., `AMD_SEV_SNP` and `INTEL_TDX`) before any target standard can enter `Ratified Standard`.
 - **Provisional Dependencies:**
-  - `[PROVISIONAL — PENDING SAR-UD-008 / D4]`: Manifest schema variant (`SRC-001` vs. `SRC-002`) affects strict schema validation vectors.
+  - `[PROVISIONAL — PENDING SAR-UD-008 / D4]`: Manifest schema variant (`SRC-001` vs. `SRC-002`; reconciliation proposed in [SAR-ADR-003](../../09-architecture-decisions/SAR-ADR-003.md)).
   - `[PROVISIONAL — PENDING SAR-UD-020]`: `NVIDIA_CONFIDENTIAL_COMPUTE` hardware profile scope.
+
+### Provisional Threshold Governance (Not De Facto Standards)
+
+> **Guardrail:** Inclusion of the thresholds below in test vectors does **not** establish technical justification or formal approval; every threshold remains provisional until approved by the designated authority.
+
+| Threshold / Rule in Vector | Source | Source Rationale | Decision Dependency | Approval Authority |
+| :--- | :--- | :--- | :--- | :--- |
+| `SSI Adjustment = 0` & `TIPC = 0` on failed TCB (`SAR-TST-001-01`) | `SRC-002` Sec. 3.2 (p. 9), Sec. 4.3 (p. 13) | Uncertified enclaves cannot support asset capitalization or ledger trust (*Attestation Before Trust*). | `SAR-UD-009` (`IAF-101` standalone spec) | `WG-2 (SSI)` → Standards Council → Board (`>66%`) |
+| Unregistered enclave key blocks Ledgers 1–3 (`SAR-TST-001-02`) | `SRC-002` Sec. 2.3 (p. 6) | Enforces `IAF-102` registered-key admission control. | `SAR-UD-009` (`IAF-102` standalone spec) | `WG-2 (SSI)` + `WG-3 (IAF)` → Standards Council → Board |
+| `tcb_measurement` regex `^0x[a-f0-9]{40,96}$` vs. 39-hex example (`SAR-TST-001-03`) | `SRC-001` Sec. 5.2 (p. 11) vs. `SRC-002` Sec. 2.3 (p. 6) | Digest length enforcement for SEV-SNP/TDX measurements vs. blueprint sample discrepancy. | `SAR-UD-008`, `D4` ([SAR-ADR-003](../../09-architecture-decisions/SAR-ADR-003.md)) | `WG-2 + WG-3` → Board (`D4`) |
 
 ---
 

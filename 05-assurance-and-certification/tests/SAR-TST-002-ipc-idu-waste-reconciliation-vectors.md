@@ -8,7 +8,7 @@
 | **Target Standard(s)** | `SAR-STD-010` (`STD-10`), `SAR-STD-030` (`STD-30`), `SAR-STD-031` (`STD-31`) |
 | **Target Specification(s)** | [SAR-SPEC-002](../../03-technical-specifications/SAR-SPEC-002-ipc-specification-v1.md), [SAR-SPEC-003](../../03-technical-specifications/SAR-SPEC-003-idu-specification-v1.md) |
 | **Source Provenance** | `SRC-001` Sec. 5.1, 5.4 (pp. 8–9, 14), Sec. 6.1 (p. 15); `SRC-002` Sec. 3.2–3.4, 4.3 (pp. 8–11, 13–14); `SRC-003` Sec. 02 (p. 1) |
-| **Version** | `0.1.0` |
+| **Version** | `0.1.1` |
 | **Owner / Working Group** | `Certification Division`, `WG-1 (SCIP)`, & `WG-3 (IAF)` |
 | **Last Updated** | `2026-12-15` |
 | **Governing ADR / Policy** | [SAR-ADR-002](../../09-architecture-decisions/SAR-ADR-002.md) |
@@ -18,10 +18,21 @@
 ## 1. Verification Scope & Provisional Dependencies
 
 - **Scope:** Provides deterministic reference test vectors for `IPC`/`TIPC` calculation, `IDU_gross`/`IDU_net` outcome gates, and `Agent Loop Overflow` (`W > 15.00%`) circuit-breakers.
+- **Test Design vs. Execution Separation:** `SAR-TST-002` defines **test design and expected vectors only**; observed run results and evidence hashes belong in `SAR-TER-*` records ([TEST_EXECUTION_RECORD_TEMPLATE.md](../../10-templates/TEST_EXECUTION_RECORD_TEMPLATE.md)), and conformance evaluations belong in `SAR-ASR-*` assessments.
 - **Cross-Provider Interoperability Scope (`SRC-001` Sec. 6.1, p. 15):** Independent ledger/daemon implementations across $\ge 2$ environments must compute identical net IDUs and trigger identical circuit-breakers on the same manifest inputs.
 - **Provisional Dependencies:**
   - `[PROVISIONAL — PENDING SAR-UD-014 / D3]`: `V` binary vs. scalar, `W` token-to-IDU dimensional conversion.
   - `[PROVISIONAL — PENDING SAR-UD-010]`: Worked example gross/waste reconciliation (`308,642` / `58,642` in `SRC-001` vs. `38,000` in `SRC-002`).
+
+### Provisional Threshold Governance (Not De Facto Standards)
+
+> **Guardrail:** Inclusion of the thresholds below in test vectors does **not** establish technical justification or formal approval; every threshold remains provisional until approved by the designated authority.
+
+| Threshold / Rule in Vector | Source | Source Rationale | Decision Dependency | Approval Authority |
+| :--- | :--- | :--- | :--- | :--- |
+| `V = 0 -> IDU_net = 0` (`SAR-TST-002-01`) | `SRC-002` Sec. 3.3 (p. 10), `SRC-003` Sec. 02 (p. 1) | Prevents minting billable IDUs across failed multi-hop reasoning chains. | `SAR-UD-014`, `D3` (binary vs. scalar `V`) | `WG-3 (IAF)` → Standards Council → Board (`D3`) |
+| `W > 15.00%` `Agent Loop Overflow` (`SAR-TST-002-02`) | `SRC-002` Sec. 4.3 (p. 13) | Blueprint circuit-breaker halting runaway non-converging loops and expensing tokens as loss. | `SAR-UD-014` (dimensional alignment), `SRC-004` Sec. 8 empirical validation | `WG-3 (IAF)` → Standards Council → Board |
+| `250,000` net IDU reconciliation (`SAR-TST-002-03`) | `SRC-001` Sec. 5.4 (p. 14) vs. `SRC-002` Sec. 3.4, 5.2 (pp. 11, 14) | Worked numerical example illustrating yield `1.25 IDUs/$` (`$0.00080/IDU`). | `SAR-UD-010` (`58,642` vs. `38,000` / `$38,000` `SIA-J03`) | `WG-3 (IAF)` → Standards Council → Board (`D2`, `D3`) |
 
 ---
 

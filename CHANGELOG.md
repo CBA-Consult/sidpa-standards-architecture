@@ -8,13 +8,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Execute Workstream A resolution ADRs (`SAR-ADR-003+`) closing `[PROVISIONAL]` tags on `SAR-UD-008`–`014`, `017`, `018` (`D1`–`D9`), and `020` ahead of the Phase 3 Standards Candidate Readiness Review.
+- Review and approve `SAR-ADR-003` (Manifest v1.0 Schema Reconciliation, `D4`), then author `SAR-ADR-004` (`IPC`/`IDU`/`W` definitions, `D3`) and `SAR-ADR-005` (Agent/Sub-Agent/MCP accounting boundary, `STD-32`).
+- Conduct independent conformance-design review before promoting any specification to `Candidate Standard`.
 - Ingest remaining referenced companion sources (`SIDPA Future Recommendations — Executive Summary`, `WEF energy-readiness mapping`) under `SAR-UD-016` once supplied.
 - Revisit document-generation automation once architecture objects, ownership, and approval gates are stabilized (deferred per `SAR-ADR-001`).
 
 ---
 
-## [0.5.0-phase3] - 2026-12-15 — Phase 3 Architecture Decisions, SAR-TST Extension & Standalone Spec Package
+## [0.5.1-phase3] - 2026-12-15 — Verification Hardening & SAR-ADR-003 Manifest v1.0 Proposal
+
+### Added
+- **Manifest Reconciliation Proposal (`09-architecture-decisions/SAR-ADR-003.md`):**
+  - Proposed controlled reconciliation of `SAR-UD-008` / Board Decision `D4` (`idu-attestation-manifest.json`, `^0x[a-f0-9]{40,96}$` TCB regex, unified `payload_metrics`/`waste_metrics`, replay/key-lifecycle completeness items, and `STD-32` extension hooks), pending `WG-2`/`WG-3` review and Board approval.
+- **Test Execution Record Separation (`SAR-TER`):**
+  - Extended `01-architecture/METAMODEL.md` (`0.3.1`) and `10-templates/` (`TEST_EXECUTION_RECORD_TEMPLATE.md`) to separate **test design (`SAR-TST`)**, **execution records (`SAR-TER`)**, and **conformance assessment (`SAR-ASR`)**.
+
+### Changed
+- **Milestone Status Clarification:** Recorded Phase 3 (`520210f`, remotely verified on `origin/main`) as *Phase 3 initiated and initial deliverables published*.
+- **Provisional Threshold Governance:** Added source, rationale, decision dependency, and approval authority tables to `SAR-TST-001` and `SAR-TST-002` confirming test vectors are non-normative and provisional.
+- **SSI Gate Scope Clarity:** Added explicit *What This Gate Proves vs. Does Not Prove* sections to `SAR-SPEC-004` (`IAF-101`) and `SAR-SPEC-005` (`IAF-102`).
+- Updated `00-institutional-governance/UNRESOLVED_DECISIONS.md` (`SAR-UD-008`), `08-traceability/TRACEABILITY_MODEL.md`, `09-architecture-decisions/README.md`, and `10-templates/README.md`.
+
+---
+
+## [0.5.0-phase3] - 2026-12-15 — Phase 3 Initiated & Initial Deliverables Published
 
 ### Added
 - **Architecture Decision (`09-architecture-decisions/SAR-ADR-002.md`):**

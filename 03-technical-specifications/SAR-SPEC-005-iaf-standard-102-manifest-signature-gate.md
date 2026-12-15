@@ -8,10 +8,10 @@
 | **Charter Lifecycle Stage** | `Draft` (`SRC-001` Sec. 7.3 Year-1 Deliverable: `TEE Attestation Manifest v1.0`) |
 | **Target Standard** | `SAR-STD-021` (`STD-21`) |
 | **Source Provenance** | `SRC-002` Sec. 2.3 (pp. 6–7 — cites `IAF Standard 102`); `SRC-001` Sec. 5.2 (pp. 10–12), Sec. 7.3 (p. 17); `SRC-003` Sec. 01–04 (pp. 1–2); `SRC-004` Sec. 5, 15 `D4`, 16 (pp. 7, 17, 18) |
-| **Version** | `0.1.0-draft` |
+| **Version** | `0.1.1-draft` |
 | **Owner / Working Group** | `WG-2 (SSI)` + `WG-3 (IAF)` *(co-ownership per `SRC-004` p. 7)* |
 | **Last Updated** | `2026-12-15` |
-| **Governing ADR / Policy** | [SAR-ADR-002](../09-architecture-decisions/SAR-ADR-002.md), [SAR-ADR-001](../09-architecture-decisions/SAR-ADR-001.md) |
+| **Governing ADR / Policy** | [SAR-ADR-002](../09-architecture-decisions/SAR-ADR-002.md), [SAR-ADR-001](../09-architecture-decisions/SAR-ADR-001.md) *(Reconciliation proposal: [SAR-ADR-003](../09-architecture-decisions/SAR-ADR-003.md))* |
 
 > **Non-Ratified Provisional Draft (`SAR-ADR-002`):** `IAF Standard 102` is cited by name in `SRC-002` Sec. 2.3 (p. 6). This draft preserves the signature-gate rule and both conflicting JSON schema representations (`SRC-001` vs. `SRC-002`) under `[PROVISIONAL]` tags pending `SAR-UD-008`, `SAR-UD-009`, `SAR-UD-013`, and Board Decision `D4`.
 
@@ -55,6 +55,14 @@ Common required top-level objects (`SRC-001` p. 10; `SRC-002` pp. 6–7):
 | **`payload_metrics` counts** | Required: `idu_gross_count`, `idu_net_count`; Optional: `quality_score` (`[0.0, 1.0]`) | Illustrates: `idu_count`, `idu_type`, `quality_score` | `[PROVISIONAL — PENDING SAR-UD-008]` |
 | **`waste_metrics`** | Required: `raw_tokens_generated`, `effective_tokens_delivered`, `waste_breakdown` (`w_loop_tokens`, `w_context_tokens`, `w_spec_tokens`) | Illustrates: `raw_tokens_generated`, `effective_tokens_delivered`, `agent_loop_overhead_pct`, `cache_hit_flag` | `[PROVISIONAL — PENDING SAR-UD-008]` |
 | **Multi-Agent / MCP Fields** | Absent in `SRC-001` schema | Absent in `SRC-002` payload | `[PROVISIONAL — PENDING SAR-UD-013]` |
+
+### 3.3 Relationship to `IAF-101` & Wider `SSI` Architecture — What `IAF-102` Proves vs. Does Not Prove
+
+| Aspect | Scope & Boundary |
+| :--- | :--- |
+| **Role in Wider `SSI` Architecture** | `IAF-102` (`SAR-SPEC-005`) operates at the **transaction / ledger-posting gate** (Ledgers 1–3), consuming hardware-attested manifests produced on enclaves admitted under `IAF-101` (`SAR-SPEC-004`). |
+| **What `IAF-102` Proves** | That the JSON Execution Manifest bears a cryptographically valid signature from a registered enclave public key and binds `input_hash`, `output_hash`, `model_hash`, `container_digest`, and `tcb_measurement` to the submitted payload at signing time. |
+| **What `IAF-102` Does NOT Prove** | A valid signature does **not** by itself establish the factual truth or usefulness of the model output (`IOA`), the accuracy of un-attested upstream inputs or external MCP side effects (`SAR-UD-013`), lawful data processing under GDPR/EU AI Act (`SRC-004` Sec. 6 p. 8), or accounting recognition under US GAAP/IFRS (`SRC-004` Sec. 7.1 p. 9). |
 
 ---
 

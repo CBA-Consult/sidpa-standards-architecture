@@ -8,7 +8,7 @@
 | **Charter Lifecycle Stage** | `Draft` |
 | **Target Standard** | `SAR-STD-020` (`STD-20`) |
 | **Source Provenance** | `SRC-002` Sec. 2.1–2.2 (pp. 4–5), Sec. 3.2 (p. 9 — cites `IAF Standard 101`), Sec. 4.3 (p. 13); `SRC-001` Sec. 3.2 (p. 6), Sec. 5.2 (pp. 10–11); `SRC-004` Sec. 5 (p. 7), Sec. 10 (p. 12) |
-| **Version** | `0.1.0-draft` |
+| **Version** | `0.1.1-draft` |
 | **Owner / Working Group** | `WG-2 (Trust & Attestation Standards / SSI)` |
 | **Last Updated** | `2026-12-15` |
 | **Governing ADR / Policy** | [SAR-ADR-002](../09-architecture-decisions/SAR-ADR-002.md), [SAR-ADR-001](../09-architecture-decisions/SAR-ADR-001.md) |
@@ -51,6 +51,14 @@ Defines the hardware Trusted Execution Environment (TEE) root-of-trust admissibi
    - `SSI Adjustment = 0.0`
    - `TIPC = 0.0`
    - Node quarantined and telemetry rejected (`SRC-002` p. 13).
+
+### 3.3 Relationship to `IAF-102` & Wider `SSI` Architecture — What `IAF-101` Proves vs. Does Not Prove
+
+| Aspect | Scope & Boundary |
+| :--- | :--- |
+| **Role in Wider `SSI` Architecture** | `IAF-101` (`SAR-SPEC-004`) operates at the **compute capacity / node admission layer** (Ledger 1 `TIPC` and enclave root-of-trust), upstream of transaction-level manifest verification (`IAF-102` / `SAR-SPEC-005`). |
+| **What `IAF-101` Proves** | That a compute node booted an attested hardware enclave (`AMD SEV-SNP`, `Intel TDX`, or `NVIDIA Confidential Computing`) whose TCB measurement (`hardware`, `hypervisor`, `container_digest`, `model_hash`) matches a registered enclave root-of-trust at measurement time. |
+| **What `IAF-101` Does NOT Prove** | It does **not** prove per-transaction manifest integrity (`IAF-102`), output truth or semantic quality (`IOA`), absence of agentic waste (`IDU`), legal/regulatory compliance (`GDPR`/`EU AI Act`), or US GAAP/IFRS capitalization recognition (`SRC-004` Sec. 6, 7.1, 17). |
 
 ---
 
