@@ -8,10 +8,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Close **Gate 1 technical dispositions (`WP-4` Sec. 6)** across `WG-1`, `WG-2`, and `WG-3` with recorded supporting evidence and dissent (including `SAR-UD-010`/`021` source-owner resolution) before applying post-Gate-1 updates to `SAR-ADR-003`–`005`, the Manifest v1.0 schema, `SAR-SPEC-001`–`005`, and `WP-5` test vectors (`SAR-TST-*`).
+- Close **Gate 1 technical dispositions (`WP-4` v0.2.0 Sec. 6)** across `WG-1`, `WG-2`, and `WG-3` with participating reviewer authority, inspected evidence artefacts, and recorded dissent (including `SAR-UD-010`/`021` source-owner resolution) before applying post-Gate-1 updates to `SAR-ADR-003`–`005`, the Manifest v1.0 schema, `SAR-SPEC-001`–`005`, and `WP-5` test vectors (`SAR-TST-*`).
 - Preserve separate Gate 1 (WG Technical Agreement), Gate 2 (Standards Council Endorsement), and Gate 3 (Board Ratification `D3`/`D4`) approval events ahead of any `Candidate Standard` promotion.
 - Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
 - Revisit document-generation automation once manifest/accounting semantics and conformance evidence stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.7.4-phase3.4] - 2026-12-15 — WP-4 Pre-Gate-1 Technical & Governance Refinements
+
+### Summary
+- Refined [WP-4 Cross-WG Discrepancy & Interface Disposition Register](./05-assurance-and-certification/work-packages/WP-4-cross-wg-discrepancy-and-interface-disposition-register.md) from `v0.1.0` to `v0.2.0` (`Proposed`, `Draft`, Gate 1 `Open`) in response to the technical review of commit `61575d9`, without altering any frozen ADRs, specifications, schemas, or test vectors.
+
+### Updated
+- **`IPC` Four-Factor Reconciliation (`AV` Restored):** Corrected `WP-4` Sec. 3 (`WP4-F-01`, `WP4-WG1-D1`/`D2`) to restore `AV` (`Availability Factor`) inside $\text{IPC} = \text{RC} \times \text{AF} \times \text{AV} \times \text{CF}$, aligned with `SAR-SPEC-002`, `SAR-EVM-001`, `SAR-ASR-004`, `WP-1`, and `SAR-ADR-004`, while retaining `AV` window/downtime rules open for `WG-1`.
+- **Operational Independence (`CF` vs. `SSI Adjustment`):** Strengthened `WP4-F-02` and Sec. 3 to require dependency tracing across derived inputs, intermediate telemetry transformations, and collector pipelines rather than raw JSON key separation alone.
+- **Proposed Protocol Interfaces vs. Operational `SMA` (`SAR-UD-002`, `D9`):** Clarified that Section 3's conceptual enclave registry lookup is a proposed protocol interface (not a live or constituted `SMA` directory) and that `meta.authority` (`"SIDPA Measurement Authority"`) is a proposed protocol identity constant.
+- **`acceptance_profile_id` Governance & Conformance Harness Execution:** Expanded `WP4-F-07` / `WP4-WG3-D3` to cover profile owner/authority, versioning, effective period bounds, and immutable reference semantics; expanded `WP4-F-06` / `WP4-WG2-D4` to require canonical validator specification, pinned dependencies, and executed run logs proving active format checking.
+- **WG Disposition Authority & Evidence Provenance:** Added explicit participating-reviewer authority, inspected-evidence provenance, and dissent-recording controls and table columns across Section 6 (`WG-1`, `WG-2`, `WG-3`, and Joint Gate 1).
+- **Navigation & Changelog:** Updated [05-assurance-and-certification/README.md](./05-assurance-and-certification/README.md) and [CHANGELOG.md](./CHANGELOG.md).
+
+### Governance Safeguards Preserved
+- **Zero** modifications to frozen `SAR-ADR-003`–`005`, `SAR-SPEC-001`–`005`, `SAR-TST-001`–`002` (`SAR-TST-002-03` remains **BLOCKED**), `WP-1`, `WP-2` files/schema, `WP-3`, `STANDARDS_REGISTER.md`, `TRACEABILITY_MODEL.md`, or `UNRESOLVED_DECISIONS.md`.
+- **Zero** domain standards promoted to `Ratified`; `IOA` remains excluded pending `D6`; document-generation automation remains deferred (`SAR-ADR-001`).
 
 ---
 
