@@ -3,19 +3,12 @@
 | Attribute | Value |
 | :--- | :--- |
 | **Domain Code** | `05` |
-| **Classification** | `Source Baseline` (Directory Scaffold) — Assurance frameworks pending |
+| **Classification** | `Repository Structural Baseline` (Directory) / `Source-Extracted` (Contents) |
 | **Object Prefix** | `SAR-ASR` |
-| **Owner** | Domain Stewards *(TBD)* |
+| **Owner** | `Certification Division` |
 
 ---
 
-## Scope
+## Contents
 
-This directory will hold conformance test assertions, audit methodologies, verification criteria, and certification profiles verifying compliance with SIDPA standards.
-
----
-
-## Authoring Rules
-
-- Author new assurance objects using [10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md](../10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md).
-- Mark unratified drafts as `Proposed` and link every assurance artefact to the standards (`SAR-STD-*`) and evidence (`SAR-EVM-*`) it verifies.
+- [SAR-ASR-001: SMA Conformance Tiers, Audit Workflows, Circuit-Breakers & Canary Probes](./SAR-ASR-001-conformance-tiers-and-audit-controls.md) (`Source-Extracted`)

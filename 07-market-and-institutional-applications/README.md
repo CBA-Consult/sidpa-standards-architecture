@@ -3,19 +3,12 @@
 | Attribute | Value |
 | :--- | :--- |
 | **Domain Code** | `07` |
-| **Classification** | `Source Baseline` (Directory Scaffold) — Application profiles pending |
+| **Classification** | `Repository Structural Baseline` (Directory) / `Source-Extracted` (Contents) |
 | **Object Prefix** | `SAR-APP` |
-| **Owner** | Domain Stewards *(TBD)* |
+| **Owner** | `WG-4 (Market Infrastructure / SII)` |
 
 ---
 
-## Scope
+## Contents
 
-This directory will hold sectoral adoption profiles, institutional operating models, and market application mappings demonstrating how SIDPA standards apply in concrete institutional contexts.
-
----
-
-## Authoring Rules
-
-- Author new application profiles using [10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md](../10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md).
-- Explicitly separate confirmed institutional adoption requirements from exploratory `Proposed` use cases.
+- [SAR-APP-001: Reference Grading Tiers, Transfer Pricing, Project Finance & Regulatory Alignment](./SAR-APP-001-enterprise-transfer-pricing-and-project-finance.md) (`Source-Extracted`)

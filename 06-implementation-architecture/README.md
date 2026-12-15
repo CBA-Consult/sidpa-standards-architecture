@@ -3,19 +3,12 @@
 | Attribute | Value |
 | :--- | :--- |
 | **Domain Code** | `06` |
-| **Classification** | `Source Baseline` (Directory Scaffold) — Implementation patterns pending |
+| **Classification** | `Repository Structural Baseline` (Directory) / `Source-Extracted` (Contents) |
 | **Object Prefix** | `SAR-IMP` |
-| **Owner** | Domain Stewards *(TBD)* |
+| **Owner** | `WG-2 (SSI)` / `WG-3 (IAF)` |
 
 ---
 
-## Scope
+## Contents
 
-This directory will hold reference implementation architectures, deployment patterns, and technical integration blueprints realizing normative specifications in domain `03`.
-
----
-
-## Authoring Rules
-
-- Author new implementation objects using [10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md](../10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md).
-- Distinguish clearly between normative constraints (`Baseline` specs) and illustrative or candidate implementation guidance (`Proposed` / reference patterns).
+- [SAR-IMP-001: TEE Telemetry Pipeline, Accounting Daemon & MCP Execution Boundaries](./SAR-IMP-001-tee-telemetry-and-mcp-governance-architecture.md) (`Source-Extracted`)

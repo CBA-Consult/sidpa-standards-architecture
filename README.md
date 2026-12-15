@@ -1,21 +1,20 @@
 # SIDPA Standards Architecture Repository (SAR)
 
-> **Repository Status:** Initial Foundation (`0.1.0`) — Controlled Baseline & Governance Scaffold
-> **Document-Generation Automation:** Deferred (per agreed SAR sequencing; see [SAR-ADR-001](./09-architecture-decisions/SAR-ADR-001.md))
+> **Repository Status:** Phase 1 Source Baseline Ingestion (`0.2.0`) — Controlled Structural Baseline + Non-Ratified Source Extractions
+> **Document-Generation Automation:** Deferred (per [SAR-ADR-001](./09-architecture-decisions/SAR-ADR-001.md))
 
-This repository (`CBA-Consult/sidpa-standards-architecture`) serves as the canonical **Standards Architecture Repository (SAR)** for SIDPA. It establishes the controlled structural, governance, metamodel, traceability, and decision-record baseline required before authoring normative domain specifications or introducing automated publication pipelines.
+This repository (`CBA-Consult/sidpa-standards-architecture`) serves as the canonical **Standards Architecture Repository (SAR)** for SIDPA. It maintains strict separation between SAR structural governance rules, source-extracted domain material, and formally ratified SIDPA domain standards.
 
 ---
 
-## Classification Discipline
+## Three-Tier Classification Discipline
 
-Every artefact in this repository MUST explicitly declare its epistemic and governance status so readers never confuse approved baseline material with exploratory drafts or open questions:
-
-| Classification | Meaning | Change Authority |
+| Classification | Meaning | Phase 1 Status |
 | :--- | :--- | :--- |
-| **Source Baseline** | Verified structural, governance, or normative baseline accepted into the controlled repository. | Formal change control (see [GOVERNANCE.md](./GOVERNANCE.md)). |
-| **Proposal** | Candidate architecture, standard, or specification awaiting review and ratification. | Author / working draft; non-normative until promoted. |
-| **Unresolved Decision** | Open governance, scope, or technical question explicitly recorded for resolution. | Tracked in [UNRESOLVED_DECISIONS.md](./00-institutional-governance/UNRESOLVED_DECISIONS.md) or ADRs. |
+| **Repository Structural Baseline** | SAR directory taxonomy, metamodel, templates, and governance procedures. | Active (`0.2.0`) |
+| **Source-Extracted / Candidate** | Faithfully extracted from registered sources (`SRC-001`, `SRC-002`, `SRC-003`) with document, section, and page provenance. Non-ratified. | Populated (`SRC-001`–`SRC-003`) |
+| **Formally Ratified SIDPA Standard** | Requires $\ge 2$-cloud interoperability testing and $>66\%$ Board of Governors supermajority (`SRC-001` Sec. 6.1, p. 15). | **None ratified in Phase 1** |
+| **Unresolved Decision** | Open governance questions, missing standalone specs, or cross-document conflicts preserved explicitly in [UNRESOLVED_DECISIONS.md](./00-institutional-governance/UNRESOLVED_DECISIONS.md). | Active (`SAR-UD-001`–`SAR-UD-015`) |
 
 ---
 
@@ -24,19 +23,19 @@ Every artefact in this repository MUST explicitly declare its epistemic and gove
 ```text
 sidpa-standards-architecture/
 ├── README.md                                   # Repository entry point & orientation
-├── GOVERNANCE.md                               # Institutional governance & change control rules
+├── GOVERNANCE.md                               # Institutional governance & three-tier classification rules
 ├── CHANGELOG.md                                # Controlled repository change history
 │
-├── 00-institutional-governance/                # Governance charter, roles, & unresolved decisions register
-├── 01-architecture/                            # Architecture metamodel & cross-cutting structural rules
-├── 02-standards-catalogue/                     # Initial SIDPA standards register & classification
-├── 03-technical-specifications/                # Normative technical specifications (scaffold)
-├── 04-data-and-evidence-model/                 # Evidence, data structures, & provenance models (scaffold)
-├── 05-assurance-and-certification/             # Conformance, audit, & certification frameworks (scaffold)
-├── 06-implementation-architecture/             # Reference implementation & deployment patterns (scaffold)
-├── 07-market-and-institutional-applications/   # Institutional & market adoption profiles (scaffold)
+├── 00-institutional-governance/                # Source Register, ingested source records, & unresolved decisions
+├── 01-architecture/                            # Architecture metamodel & object identifier rules
+├── 02-standards-catalogue/                     # Initial SIDPA standards register (Source-Extracted)
+├── 03-technical-specifications/                # Hardware TEE attestation, manifest schema & MCP specs
+├── 04-data-and-evidence-model/                 # IPC, IDU, algorithmic waste & three-ledger model
+├── 05-assurance-and-certification/             # SIDPA-A/B/C tiers, month-end audit, circuit-breakers & canary probes
+├── 06-implementation-architecture/             # TEE telemetry pipeline, accounting daemon & MCP execution boundaries
+├── 07-market-and-institutional-applications/   # IPCA–IPCD grading, transfer pricing, project finance & regulation
 │
-├── 08-traceability/                            # Requirements-to-standards traceability model
+├── 08-traceability/                            # Requirements-to-standards traceability matrix
 ├── 09-architecture-decisions/                  # Architecture Decision Records (SAR-ADR-*)
 ├── 10-templates/                               # Controlled architecture object templates
 └── 99-archive/                                 # Superseded, retired, or historical artefacts
@@ -47,16 +46,11 @@ sidpa-standards-architecture/
 ## Key Entry Points
 
 - **Governance & Change Control:** [GOVERNANCE.md](./GOVERNANCE.md)
-- **Open & Unresolved Decisions:** [00-institutional-governance/UNRESOLVED_DECISIONS.md](./00-institutional-governance/UNRESOLVED_DECISIONS.md)
+- **Controlled Source Register:** [00-institutional-governance/SOURCE_REGISTER.md](./00-institutional-governance/SOURCE_REGISTER.md)
+- **Unresolved Decisions Register:** [00-institutional-governance/UNRESOLVED_DECISIONS.md](./00-institutional-governance/UNRESOLVED_DECISIONS.md)
 - **Architecture Metamodel:** [01-architecture/METAMODEL.md](./01-architecture/METAMODEL.md)
 - **Standards Register:** [02-standards-catalogue/STANDARDS_REGISTER.md](./02-standards-catalogue/STANDARDS_REGISTER.md)
-- **Traceability Model:** [08-traceability/TRACEABILITY_MODEL.md](./08-traceability/TRACEABILITY_MODEL.md)
+- **Traceability Matrix:** [08-traceability/TRACEABILITY_MODEL.md](./08-traceability/TRACEABILITY_MODEL.md)
 - **Foundational ADR:** [09-architecture-decisions/SAR-ADR-001.md](./09-architecture-decisions/SAR-ADR-001.md)
 - **Object Template:** [10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md](./10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md)
-- **Release & Change History:** [CHANGELOG.md](./CHANGELOG.md)
-
----
-
-## Sequencing Note
-
-In accordance with [SAR-ADR-001](./09-architecture-decisions/SAR-ADR-001.md), this initial foundation deliberately prioritizes **clear institutional governance, a canonical metamodel, and explicit traceability** in plain version-controlled Markdown. Document-generation automation (e.g., static site builders, PDF/DOCX renderers, or CI publication workflows) is **deferred** until the baseline structure and core standards catalogue are stabilized.
+- **Change History:** [CHANGELOG.md](./CHANGELOG.md)

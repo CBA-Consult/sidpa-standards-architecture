@@ -3,19 +3,12 @@
 | Attribute | Value |
 | :--- | :--- |
 | **Domain Code** | `04` |
-| **Classification** | `Source Baseline` (Directory Scaffold) — Domain models pending |
+| **Classification** | `Repository Structural Baseline` (Directory) / `Source-Extracted` (Contents) |
 | **Object Prefix** | `SAR-EVM` |
-| **Owner** | Domain Stewards *(TBD)* |
+| **Owner** | `WG-1 (SCIP)` & `WG-3 (IAF)` |
 
 ---
 
-## Scope
+## Contents
 
-This directory will hold canonical data models, evidence schemas, attestation formats, and provenance requirements supporting SIDPA standards and assurance checks.
-
----
-
-## Authoring Rules
-
-- Author new evidence objects using [10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md](../10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md).
-- Mark unratified drafts as `Proposed` and link to corresponding `SAR-STD-*` and `SAR-SPEC-*` artefacts in [08-traceability/TRACEABILITY_MODEL.md](../08-traceability/TRACEABILITY_MODEL.md).
+- [SAR-EVM-001: IPC, IDU, Algorithmic Waste & Three-Ledger Accounting Model](./SAR-EVM-001-ipc-idu-waste-and-ledger-model.md) (`Source-Extracted`)
