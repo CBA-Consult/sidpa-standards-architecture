@@ -8,12 +8,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Resolve cross-document conflicts and missing standalone specifications logged in `00-institutional-governance/UNRESOLVED_DECISIONS.md` (`SAR-UD-001`–`SAR-UD-015`).
-- Revisit document-generation automation once Phase 1 baseline artefacts stabilize (deferred per `SAR-ADR-001`).
+- Confirm repository taxonomy/hierarchy alignment (`SAR-UD-017`) and ingest remaining referenced companion sources (`SIDPA Future Recommendations — Executive Summary`, `WEF energy-readiness mapping`) under `SAR-UD-016`.
+- Resolve open governance, formula, schema, and Board decisions (`SAR-UD-001`–`SAR-UD-019`).
+- Revisit document-generation automation once core architecture objects and approval gates stabilize (deferred per `SAR-ADR-001`).
 
 ---
 
-## [0.2.0] - 2026-12-15 — Phase 1 Source Baseline Ingestion
+## [0.3.0] - 2026-12-15 — SRC-004 Master Architecture & Standards Roadmap v2.0 Ingestion
+
+### Added
+- **Source Registration & Extraction (`00-institutional-governance/`):**
+  - Registered `SRC-004` (*SIDPA / Intelligence Capital Markets: Master Architecture & Standards Roadmap v2.0*, 19 pp., `Strategic proposal — not a ratified standard`) in `SOURCE_REGISTER.md` and added page-indexed extraction in `00-institutional-governance/sources/SRC-004-master-architecture-and-standards-roadmap-v2.md`.
+- **Proposed Extensions (`02-standards-catalogue/`, `08-traceability/`):**
+  - Added `SAR-STD-041` (`STD-41` SLA Settlement & Transfer Pricing), `Proposed` entries `SAR-STD-060` (`STD-60` Energy Accounting Profile) and `SAR-STD-070` (`STD-70` Infrastructure Finance Reporting Profile), and `SAR-STD-080` (`IOA` unresolved boundary slot) in `STANDARDS_REGISTER.md` alongside `SRC-004` portfolio cross-references (`STD-00`–`STD-70`).
+  - Added `SAR-REQ-025`–`SAR-REQ-027` in `08-traceability/TRACEABILITY_MODEL.md` and cross-referenced `SRC-004` caveats (including GAAP/IFRS disclaimer, hash-vs-legal compliance note, and candidate canary parameter caveat).
+- **Unresolved Decisions (`00-institutional-governance/UNRESOLVED_DECISIONS.md`):**
+  - Logged `SAR-UD-016` through `SAR-UD-019` (unattached companion sources, taxonomy/ID alignment, Board Decisions `D1`–`D9`, `IOA` boundary) and recorded `SRC-004` Sec. 12.1's clarification on `SAR-UD-007` (22-week PoC duration).
+
+---
+
+## [0.2.0] - 2026-12-15 — Phase 1 Source Baseline Ingestion (`SRC-001`–`SRC-003`)
 
 ### Added
 - **Controlled Source Register & Ingested Source Records (`00-institutional-governance/`):**
@@ -27,10 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `07-market-and-institutional-applications/SAR-APP-001-enterprise-transfer-pricing-and-project-finance.md`
 
 ### Changed
-- **Three-Tier Epistemic Separation:** Updated `GOVERNANCE.md`, `01-architecture/METAMODEL.md`, `10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md`, and `README.md` to separate `Repository Structural Baseline`, `Source-Extracted` (non-ratified), and `Ratified` domain standards, aligned with `SRC-001` Sec. 6.1 lifecycle rules.
-- **Standards Catalogue (`02-standards-catalogue/STANDARDS_REGISTER.md`):** Populated `SAR-STD-010` through `SAR-STD-051` as `Source-Extracted` entries with Charter Working Group ownership and exact provenance; zero domain standards marked `Ratified`.
-- **Traceability Matrix (`08-traceability/TRACEABILITY_MODEL.md`):** Populated `SAR-REQ-010` through `SAR-REQ-024` linking `SRC-001`–`SRC-003` to `SAR-STD-*`, downstream domain objects, and open `SAR-UD-*` items.
-- **Unresolved Decisions (`00-institutional-governance/UNRESOLVED_DECISIONS.md`):** Logged `SAR-UD-006` through `SAR-UD-015` capturing PoC duration contradiction, JSON schema/TCB divergences, missing `IAF-101`/`IAF-102` standalone specs, valuation unit mismatch, acronym collisions, and MCP integration gaps.
+- Updated `GOVERNANCE.md`, `01-architecture/METAMODEL.md`, `10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md`, `README.md`, `02-standards-catalogue/STANDARDS_REGISTER.md`, `08-traceability/TRACEABILITY_MODEL.md`, and `00-institutional-governance/UNRESOLVED_DECISIONS.md` (`SAR-UD-001`–`SAR-UD-015`).
 
 ---
 
