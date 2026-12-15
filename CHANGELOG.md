@@ -10,8 +10,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Review and approve `SAR-ADR-003` (Manifest v1.0 Schema Reconciliation, `D4`), then author `SAR-ADR-004` (`IPC`/`IDU`/`W` definitions, `D3`) and `SAR-ADR-005` (Agent/Sub-Agent/MCP accounting boundary, `STD-32`).
 - Conduct independent conformance-design review before promoting any specification to `Candidate Standard`.
-- Ingest remaining referenced companion sources (`SIDPA Future Recommendations — Executive Summary`, `WEF energy-readiness mapping`) under `SAR-UD-016` once supplied.
+- Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
 - Revisit document-generation automation once architecture objects, ownership, and approval gates are stabilized (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.5.2-phase3] - 2026-12-15 — SRC-005 Future Recommendations Executive Summary Ingestion
+
+### Added
+- **Source Registration & Extraction (`00-institutional-governance/`):**
+  - Registered `SRC-005` (*SIDPA Future Recommendations — Executive Summary*, CBa Consult, Cover + 3 pp., `Proposed` strategic companion to `SRC-004`) in `SOURCE_REGISTER.md` (`0.3.0`) and added `00-institutional-governance/sources/SRC-005-future-recommendations-executive-summary.md`.
+
+### Changed
+- Updated `00-institutional-governance/UNRESOLVED_DECISIONS.md` (`SAR-UD-016`, `SAR-UD-018`, `SAR-UD-019`) and `08-traceability/TRACEABILITY_MODEL.md` (`SAR-REQ-021`, `025`–`027`) with `SRC-005` provenance while preserving its non-normative strategic-proposal status.
 
 ---
 
