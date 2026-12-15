@@ -8,10 +8,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Conduct documented **Cross-WG Convergence Review (`WP-4`)** reconciling `WP-1`, `WP-2`, and `WP-3` technical evidence across `SAR-ADR-003`–`005` and Manifest v1.0 field contract, ahead of `WP-5` test-vector updates (`SAR-TST-*`).
+- Close **Gate 1 technical dispositions (`WP-4` Sec. 6)** across `WG-1`, `WG-2`, and `WG-3` with recorded supporting evidence and dissent (including `SAR-UD-010`/`021` source-owner resolution) before applying post-Gate-1 updates to `SAR-ADR-003`–`005`, the Manifest v1.0 schema, `SAR-SPEC-001`–`005`, and `WP-5` test vectors (`SAR-TST-*`).
 - Preserve separate Gate 1 (WG Technical Agreement), Gate 2 (Standards Council Endorsement), and Gate 3 (Board Ratification `D3`/`D4`) approval events ahead of any `Candidate Standard` promotion.
 - Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
 - Revisit document-generation automation once manifest/accounting semantics and conformance evidence stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.7.3-phase3.4] - 2026-12-15 — WP-4 Cross-WG Discrepancy & Interface Disposition Register
+
+### Summary
+- Created the Phase 3.4 **`WP-4` Cross-WG Discrepancy & Interface Disposition Register** (`Proposed`, v0.1.0) recording technical review findings across commit `13dae8a` (`WP-1`–`WP-3` and `WP-2-idu-attestation-manifest.schema.json`) while keeping frozen baseline ADRs, technical specifications, and test vectors (`SAR-TST-002-03` **BLOCKED**) untouched.
+
+### Added / Updated
+- **Discrepancy & Interface Register (`WP-4`):**
+  - Documented findings `WP4-F-01`–`WP4-F-08` covering `WP-1` proposal vs. agreed decision & missing corpus/oracle (`WP4-F-01`), disjoint `CF` vs. `SSI Adjustment` input mapping (`WP4-F-02`), omitted `"additionalProperties": false` and untyped `sub_manifests`/`mcp_events` in `lineage` (`WP4-F-03`), `seq_no` omission from `run_context.required` (`WP4-F-04`), unguarded admission of incomplete `nvidia-cc-attestation-v1` in schema (`WP4-F-05`), `FormatChecker` omission + missing default `'date-time'` checker in Python `jsonschema 4.26.0` (`WP4-F-06`), `M1`/`M2` waste-model overflow destination & GL tie-out (`WP4-F-07`), and unestablished `H1`–`H3` arithmetic hypotheses keeping `SAR-TST-002-03` blocked (`WP4-F-08`).
+  - Added field-level `CF` vs. `SSI Adjustment` evidence partition matrix, full Manifest v1.0 contract classification (`Required`, `Conditional`, `Optional`, `Prohibited`, `Unresolved`), schema-to-policy reconciliation matrix, formal `WG-1`/`WG-2`/`WG-3`/Joint Gate 1 disposition & dissent tables (`Open`), and the frozen post-Gate-1 change queue.
+- **Navigation & Release Record:** Updated [05-assurance-and-certification/README.md](./05-assurance-and-certification/README.md) and [CHANGELOG.md](./CHANGELOG.md).
+
+### Governance Safeguards Preserved
+- **Zero** modifications to frozen `SAR-ADR-003`–`005`, `SAR-SPEC-001`–`005`, `SAR-TST-001`–`002` (`SAR-TST-002-03` remains **BLOCKED**), `WP-1`, `WP-2` files/schema, `WP-3`, `STANDARDS_REGISTER.md`, `TRACEABILITY_MODEL.md`, or `UNRESOLVED_DECISIONS.md`.
+- **Zero** domain standards promoted to `Ratified`; `IOA` remains excluded pending `D6`; document-generation automation remains deferred (`SAR-ADR-001`).
 
 ---
 
