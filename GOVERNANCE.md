@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Document ID** | `SAR-GOV-001` |
 | **Classification** | `Repository Structural Baseline` (SAR Rules) / Open institutional items tracked in `UNRESOLVED_DECISIONS.md` |
-| **Version** | `0.2.1` |
+| **Version** | `0.2.2` |
 | **Effective Date** | `2026-12-15` |
 | **Authority** | Repository Maintainers (Structural Rules) / SIDPA Board of Governors per `SRC-001` Sec. 3.1 *(formal Charter ratification pending — see `SAR-UD-002`)* |
 
@@ -44,17 +44,19 @@ All documents and controlled objects inside the SAR MUST carry an explicit class
 - **Proposal (`Proposed`)**: New candidate material authored in the SAR not yet backed by ratified consensus or extending beyond existing source baselines.
 - **Unresolved Decision (`Unresolved`)**: Any ambiguity, missing definition, unit mismatch, schema discrepancy, or cross-document conflict. Unresolved items MUST NEVER be silently harmonized or guessed; they MUST be logged in [00-institutional-governance/UNRESOLVED_DECISIONS.md](./00-institutional-governance/UNRESOLVED_DECISIONS.md).
 
-### 2.3 Standards Lifecycle Alignment (`SRC-001` Sec. 6.1)
+### 2.3 Canonical Lifecycle Status Definitions & Charter Alignment (`SRC-001` Sec. 6.1)
 
-`SRC-001` (Sec. 6.1, pp. 14–15) defines a five-stage standards lifecycle:
+To avoid overlap between ADR statuses, SAR epistemic tags, and the Charter's standards lifecycle (`SAR-UD-006`), the repository distinguishes:
 
-1. **Draft** — Experimental or working-group specification under active iteration.
-2. **Candidate Standard** — Stable specification with multi-party reference implementations undergoing interoperability and conformance testing.
-3. **Ratified Standard** — Passed multi-party interoperability across $\ge 2$ independent cloud environments and $>66\%$ supermajority approval from the Board of Governors.
-4. **Deprecated Standard** — Legacy specification scheduled for retirement (triggers a mandatory 12-month migration window).
-5. **Archived Standard** — Historical specification preserved permanently in [99-archive/](./99-archive/) for audit trail verification and legacy compliance.
+| Status | Meaning & Scope |
+| :--- | :--- |
+| `Draft` | Under active development (`SAR-SPEC`, `SAR-TST`, working-group drafts). |
+| `Proposed` | Submitted for consideration (`SAR-ADR`, strategic proposals, review records). |
+| `Accepted` | Approved architectural or work-programme decision (`SAR-ADR` only; does **not** ratify a domain standard). |
+| `Candidate Standard` | Stable specification undergoing conformance and multi-cloud interoperability validation (`SRC-001` Sec. 6.1). |
+| `Ratified` | Formally approved domain standard (requires constituted governance + Charter criteria under `SRC-001` Sec. 6.1; **0 currently ratified**). |
 
-*(Alignment between SAR repository statuses and `SRC-001` lifecycle stages is tracked under `SAR-UD-006`.)*
+`SRC-001` (Sec. 6.1, pp. 14–15) additionally defines post-ratification retirement states: **Deprecated Standard** (12-month migration window) and **Archived Standard** (preserved permanently in [99-archive/](./99-archive/)). *(Full harmonization across legacy SAR tags remains tracked under `SAR-UD-006`.)*
 
 ---
 

@@ -8,11 +8,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Obtain `WG-2` / `WG-3` review and Board `D4` resolution on `SAR-ADR-003` (`SAR-ADR-003-REVIEW-AND-CLOSURE-RECORD.md`).
-- Prepare `SAR-ADR-004` (`IPC`, `IDU`, validity, waste units & numerical reconciliation — `D3`) and `SAR-ADR-005` (Agent/Sub-Agent/MCP accounting boundary & `lineage` — `STD-32`).
+- Prepare `SAR-ADR-004` (`IPC`, `IDU`, validity, waste units, and `SAR-UD-010`/`SAR-UD-021` reconciliation — `D3`) and `SAR-ADR-005` (Agent/Sub-Agent/MCP accounting boundary and `lineage` — `STD-32`) in `Proposed` form.
+- Obtain `WG-2`, `WG-3`, Standards Council, and Board `D4` review/sign-off on `SAR-ADR-003` (`SAR-ADR-003-REVIEW-AND-CLOSURE-RECORD.md`).
 - Run an independent specification and test-design review before promoting any specification to `Candidate Standard`.
 - Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
 - Revisit document-generation automation once manifest/accounting semantics and conformance evidence stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.5.4-phase3] - 2026-12-15 — ADR-003 Evidence Interface Refinement & SAR-UD-021 Logging
+
+### Changed
+- **Manifest Evidence Interface (`09-architecture-decisions/SAR-ADR-003.md`, `0.3.0-proposed`):**
+  - Replaced bare `tcb_hash_alg` with platform-bound `measurement_profile_id` (`sev-snp-launch-sha384-v1`, `tdx-mrtd-rtmr-sha384-v1` distinguishing `MRTD` vs. `RTMR`, `nvidia-cc-attestation-v1`), demoted `^0x[a-f0-9]{40,96}$` to outer envelope syntax, and required accredited `WG-2` legacy-profile registration + sunset date for `40–63` hex digests.
+  - Consolidated replay protection (`run_id` unique per `(provider_id, accounting_scope)`, `nonce` unique per `(signer_key_id, key_epoch)`, `seq_no` primary ordering, `timestamp` temporal evidence with late-arrival quarantine/restatement queue, persistence across period/key boundaries, and `revoked_effective_at` key revocation).
+  - Replaced `additionalProperties` wildcard phrasing with `additionalProperties: false` on root manifest and explicit optional `lineage` (`lineage_schema_version`), keeping normative `lineage` semantics deferred to `SAR-ADR-005`.
+  - Added illustrative reconciliation invariant ($\text{IDU}_{\text{net}} = \text{IDU}_{\text{gross}} - \text{IDU}_{\text{waste}}$), marked non-normative pending `SAR-ADR-004`.
+- **Review Disposition Record (`09-architecture-decisions/SAR-ADR-003-REVIEW-AND-CLOSURE-RECORD.md`, `0.2.0`):**
+  - Reframed explicitly as a Review Disposition Record (ADR closure not achieved; status `Proposed`) with formal `WG-2`, `WG-3`, Standards Council, and Board `D4` sign-off table (`Open`).
+- **Arithmetic Discrepancy & Test Vector Block (`SAR-UD-021`, `SAR-TST-002`, `0.1.3`):**
+  - Logged `SAR-UD-021` in `UNRESOLVED_DECISIONS.md` for the factor-of-1,000 unit-cost/revenue arithmetic discrepancy (`$200,000 / 250,000 = $0.80/IDU` vs. printed `$0.00080/IDU`; `250,000 * $0.00120 = $300` vs. printed `$300,000`) across `SRC-001` Sec. 5.4 and `SRC-002` Sec. 3.4/5.2.
+  - Marked `SAR-TST-002-03` **`BLOCKED — DO NOT USE AS DETERMINISTIC ACCOUNTING REFERENCE`** and relabeled `branch_b_src002_derived_gross_idus` (`250,000 + 38,000 = 288,000`) as derived.
+- **Lifecycle Status Clarity (`GOVERNANCE.md` `0.2.2`, `01-architecture/METAMODEL.md` `0.3.3`):**
+  - Standardized distinction among `Draft`, `Proposed`, `Accepted`, `Candidate Standard`, and `Ratified`.
 
 ---
 

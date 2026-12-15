@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Document ID** | `SAR-ARC-MM-001` |
 | **Classification** | `Repository Structural Baseline` |
-| **Version** | `0.3.2` |
+| **Version** | `0.3.3` |
 | **Owner / Working Group** | `Architecture Authority` |
 | **Last Updated** | `2026-12-15` |
 | **Template Reference** | [10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md](../10-templates/CONTROLLED_ARCHITECTURE_OBJECT_TEMPLATE.md) |
@@ -48,8 +48,11 @@ Every controlled architecture object MUST declare a metadata block containing:
 3. **Classification**:
    - `Structural Baseline` — Repository structure, metamodel, templates, and SAR governance mechanics only.
    - `Source-Extracted` — Faithfully extracted from registered sources (`SRC-*`); candidate/non-ratified.
+   - `Draft` — Under active development (working-group specifications or test designs).
+   - `Proposed` — Submitted for consideration (ADRs, strategic proposals, review records, or candidate extensions).
+   - `Accepted` — Approved architectural or work-programme decision (`SAR-ADR` only; does not ratify a domain standard).
+   - `Candidate Standard` — Stable specification undergoing conformance and multi-cloud interoperability validation (`SRC-001` Sec. 6.1).
    - `Ratified` — Reserved for formally approved SIDPA domain standards. Per the source-extracted Charter governance rule (`SRC-001` Sec. 6.1, p. 15), ratification requires multi-cloud ($\ge 2$ environments) interoperability and $>66\%$ Board of Governors supermajority approval; this rule remains source-extracted until the Foundation formally constitutes and adopts its governance arrangements (`SAR-UD-002`).
-   - `Proposed` — Author-proposed extension or candidate not yet grounded in a ratified decision.
    - `Unresolved` — Explicitly flagged gap, ambiguity, or conflict requiring governance resolution.
    - `Deprecated` / `Superseded` / `Archived` — Lifecycle retirement states preserved in `99-archive/`.
 4. **Source Provenance** (required for all `Source-Extracted` objects: `SRC-*`, section number, and page range)
