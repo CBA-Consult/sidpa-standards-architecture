@@ -8,9 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Confirm repository taxonomy/hierarchy alignment (`SAR-UD-017`) and ingest remaining referenced companion sources (`SIDPA Future Recommendations — Executive Summary`, `WEF energy-readiness mapping`) under `SAR-UD-016`.
-- Resolve open governance, formula, schema, and Board decisions (`SAR-UD-001`–`SAR-UD-020`).
-- Revisit document-generation automation once core architecture objects and approval gates stabilize (deferred per `SAR-ADR-001`).
+- Resolve blocking governance, schema, formula, and taxonomy decisions (`SAR-UD-001`–`SAR-UD-020`, `D1`–`D9`) via formal ADRs (`SAR-ADR-002+`) before advancing domain candidates.
+- Ingest remaining referenced companion sources (`SIDPA Future Recommendations — Executive Summary`, `WEF energy-readiness mapping`) under `SAR-UD-016` once supplied.
+- Revisit document-generation automation once architecture objects, ownership, and approval gates are stabilized (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.4.0-assessment] - 2026-12-15 — Phase 2 Architecture Baseline Consolidation & Readiness Assessment
+
+### Added
+- **Phase 2 Consolidation & Readiness Deliverable (`05-assurance-and-certification/`):**
+  - Added `SAR-ASR-003-phase-2-architecture-baseline-consolidation-and-readiness-assessment.md` (`Proposed`) documenting remote verification of `c2961a7`, full 31-file object inventory and metamodel check, bidirectional traceability gap analysis (noting missing standalone specs and `SAR-TST-*` test-vector layer), architecture consistency summary (`SAR-UD-001`–`020`), ownership/authority mapping, explicit exclusions (`IOA`, deferred automation, external GAAP/bankability/legal claims), and readiness tiers/exit gates.
 
 ---
 
