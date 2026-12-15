@@ -16,6 +16,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.7.4-phase3.4+gov.2] - 2026-12-15 — Geographic Ceiling Arithmetic Patch (`SAR-GOV-004`)
+
+### Fixed
+- **[SAR-GOV-004](./00-institutional-governance/SAR-GOV-004-governor-independence-and-conflict-policy.md) (`0.1.1-proposed`):** Corrected Section 6 geographic/sovereign concentration seat fractions (`<= 2/7` = `28.6%` in `Model A`, `<= 3/9` = `33.3%` in `9`-seat `Model B`, `<= 4/11` = `36.4%` in `11`-seat `Model B`) to strictly enforce the stated `<= 40%` ceiling instead of `3/7` (`42.9%`) or `4/9` (`44.4%`).
+- Technical baseline (`0.7.4-phase3.4` / `d40d9f1`), `SRC-001`–`SRC-005`, `STANDARDS_REGISTER.md`, and `WP-4` remain unchanged.
+
+---
+
 ## [0.7.4-phase3.4+gov.1] - 2026-12-15 — Proposed Board Recruitment & Governance Evolution Framework *(Isolated Governance Track)*
 
 ### Summary

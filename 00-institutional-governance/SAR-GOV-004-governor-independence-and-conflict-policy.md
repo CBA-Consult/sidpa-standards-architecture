@@ -7,7 +7,7 @@
 | **Classification** | `Proposed` (`Draft` — Institutional Governance Policy) |
 | **Charter Lifecycle Stage** | `N/A — Internal Board Integrity Policy` |
 | **Source Provenance** | [SRC-001](./sources/SRC-001-sidpa-charter.md) Sec. 2.1, 3.1, 3.3, 6.1 (pp. 3–7, 15); [SRC-004](./sources/SRC-004-master-architecture-and-standards-roadmap-v2.md) Sec. 10, 14, 15 `D5`/`D9` (pp. 12, 16–17); [SRC-005](./sources/SRC-005-future-recommendations-executive-summary.md) Sec. 03 Decision 2 (p. 3) |
-| **Version** | `0.1.0-proposed` |
+| **Version** | `0.1.1-proposed` |
 | **Owner / Working Group** | `Founding Governance Authority / Proposed Audit & Governance Committee` *(Subject to `SAR-UD-002` & `D9`)* |
 | **Last Updated** | `2026-12-15` |
 | **Related Governance Objects** | [SAR-GOV-002](./SAR-GOV-002-board-recruitment-and-selection-framework.md), [SAR-GOV-003](./SAR-GOV-003-board-composition-and-governance-evolution-options.md), [UNRESOLVED_DECISIONS.md](./UNRESOLVED_DECISIONS.md) |
@@ -81,7 +81,7 @@ Operationalizing `SRC-001` Sec. 3.3 (pp. 6–7), `SRC-004` Sec. 10 & `D5` (pp. 1
 | :--- | :--- | :--- |
 | **Single-Corporate-Group Limit** | Maximum **1 voting Governor** from any parent corporate group or controlled subsidiary chain at any time | Prevents multi-seat voting concentration across cloud, hardware, or audit seats |
 | **Supply-Bloc Ceiling** | Under `Model B`, commercial supply-side infrastructure/hardware Governors (`E-04`) may not exceed **one-third (`<= 33.3%`)** of voting seats; under `Model A` (`3/7 = 42.9%`), `>66%` ratification preserves `3`-vote consumer/independent blocking rights | Protects buyer, assurance, and public-interest balance |
-| **Geographic / Sovereign Concentration Limit** | Target limit: no single country or integrated single economic bloc exceeds **`40%`** of seated voting Governors (`<= 3/7` Model A; `<= 4/9` Model B) | Preserves international neutrality across global cloud and regulatory jurisdictions |
+| **Geographic / Sovereign Concentration Limit** | Target ceiling: no single country or integrated single economic bloc exceeds **`40%`** of seated voting Governors (strictly **`<= 2/7` (`28.6%`)** in `Model A`, **`<= 3/9` (`33.3%`)** in `9`-seat `Model B`, and **`<= 4/11` (`36.4%`)** in `11`-seat `Model B`; note `3/7` (`42.9%`) or `4/9` (`44.4%`) would exceed the `40%` target) | Preserves international neutrality across global cloud and regulatory jurisdictions |
 | **Funding & Budget Insulation (`D9`)** | Membership dues, certification fees, and grants enter general Board-audited funds; **no sponsor, fee contributor, or donor receives weighted votes, veto privileges, or standards agenda control** | Directly mitigates `Funding Dependence` and `Vendor Capture` risks (`SRC-004` Sec. 14, p. 16) |
 
 ---
@@ -108,3 +108,4 @@ Operationalizing `SRC-001` Sec. 3.3 (pp. 6–7), `SRC-004` Sec. 10 & `D5` (pp. 1
 | Version | Date | Author / Steward | Summary of Change |
 | :--- | :--- | :--- | :--- |
 | `0.1.0-proposed` | `2026-12-15` | Institutional Governance Track | Initial `Governor Independence, Conflict-of-Interest and Institutional Safeguards Policy` (`Proposed` / `Draft`). |
+| `0.1.1-proposed` | `2026-12-15` | Institutional Governance Track | Corrected Model A/B seat-fraction caps (`<= 2/7 = 28.6%` in `Model A`, `<= 3/9 = 33.3%` in `Model B`, `<= 4/11 = 36.4%` at 11 seats) to match the stated `<= 40%` geographic ceiling. |
