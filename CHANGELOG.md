@@ -8,11 +8,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Prepare `SAR-ADR-004` (`IPC`, `IDU`, validity, waste units, and `SAR-UD-010`/`SAR-UD-021` reconciliation — `D3`) and `SAR-ADR-005` (Agent/Sub-Agent/MCP accounting boundary and `lineage` — `STD-32`) in `Proposed` form.
-- Obtain `WG-2`, `WG-3`, Standards Council, and Board `D4` review/sign-off on `SAR-ADR-003` (`SAR-ADR-003-REVIEW-AND-CLOSURE-RECORD.md`).
-- Run an independent specification and test-design review before promoting any specification to `Candidate Standard`.
+- Reconcile and close working-group reviews on `SAR-ADR-003` (`D4`), `SAR-ADR-004` (`D3`), and `SAR-ADR-005` (`STD-32`), including `WG-2`/`WG-3`/Standards Council/Board sign-offs (`SAR-ADR-003-REVIEW-AND-CLOSURE-RECORD.md`).
+- Conduct an independent specification and test-design review ensuring every normative requirement has a specification, test design (`SAR-TST`), execution-record format (`SAR-TER`), and assessment path (`SAR-ASR`) before promoting any specification to `Candidate Standard`.
 - Ingest remaining referenced companion source (`WEF energy-readiness mapping`) under `SAR-UD-016` if supplied.
 - Revisit document-generation automation once manifest/accounting semantics and conformance evidence stabilize (deferred per `SAR-ADR-001`).
+
+---
+
+## [0.6.0-phase3] - 2026-12-15 — Workstream A/B Proposals: SAR-ADR-004 & SAR-ADR-005
+
+### Added
+- **`SAR-ADR-004` (`09-architecture-decisions/SAR-ADR-004.md`, `0.1.0-proposed`):**
+  - Proposed Workstream A semantic and mathematical reconciliation for `IPC` vs. `IPC_hw` (`SAR-UD-011`), `SCIP`/`SII` naming (`SAR-UD-012`), binary `V` vs. `quality_score` vs. `U` (`SAR-UD-014`), `W_tokens -> W_IDU` dimensional conversion, `SAR-UD-010`/`SAR-UD-021` audit resolution gates, and Intelligence Yield denominator (`External Execution Cost` hook).
+- **`SAR-ADR-005` (`09-architecture-decisions/SAR-ADR-005.md`, `0.1.0-proposed`):**
+  - Proposed Workstream B accounting boundary for `STD-32` consuming the `lineage` extension hook reserved in `SAR-ADR-003` (`lineage_schema_version`), defining parent-child execution graphs, signed TEE sub-manifests, MCP `tools/call`/`resources/read` & state-mutation invariants, waste/cost attribution aligned with `SAR-ADR-004`, and single root Ledger 2 recognition.
+
+### Changed
+- **ADR-003 Review Disposition Record (`09-architecture-decisions/SAR-ADR-003-REVIEW-AND-CLOSURE-RECORD.md`, `0.2.1`):**
+  - Logged the four open specification-completeness observations (Intel TDX `MRTD`/`RTMR[0–3]` structure, NVIDIA CC attestation field/SKUs, `seq_no` epoch transition policy, and minimal `lineage` envelope) while keeping `SAR-ADR-003` strictly `Proposed`.
+- Updated `09-architecture-decisions/README.md`, `00-institutional-governance/UNRESOLVED_DECISIONS.md`, `08-traceability/TRACEABILITY_MODEL.md`, and `03-technical-specifications/SAR-SPEC-001`–`003`.
 
 ---
 

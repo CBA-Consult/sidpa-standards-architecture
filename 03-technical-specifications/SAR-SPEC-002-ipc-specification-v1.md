@@ -11,7 +11,7 @@
 | **Version** | `0.1.0-draft` |
 | **Owner / Working Group** | `WG-1 (Compute Capacity Standards / SCIP)` |
 | **Last Updated** | `2026-12-15` |
-| **Governing ADR / Policy** | [SAR-ADR-002](../09-architecture-decisions/SAR-ADR-002.md), [SAR-ADR-001](../09-architecture-decisions/SAR-ADR-001.md) |
+| **Governing ADR / Policy** | [SAR-ADR-002](../09-architecture-decisions/SAR-ADR-002.md), [SAR-ADR-001](../09-architecture-decisions/SAR-ADR-001.md) *(Reconciliation proposal: [SAR-ADR-004](../09-architecture-decisions/SAR-ADR-004.md))* |
 
 > **Non-Ratified Provisional Draft (`SAR-ADR-002`):** This standalone specification draft consolidates `IPC` definitions from `SRC-001` and `SRC-002`. Disputed terms and missing normalization formulas remain tagged `[PROVISIONAL]` and cannot advance to `Candidate Standard` until resolved via explicit ADR or Board/Standards Council approval.
 

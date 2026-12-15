@@ -10,7 +10,7 @@
 | **Version** | `0.1.1` |
 | **Owner / Working Group** | `WG-2 (Trust & Attestation Standards / SSI)` |
 | **Last Updated** | `2026-12-15` |
-| **Governing ADR / Policy** | [SAR-ADR-001](../09-architecture-decisions/SAR-ADR-001.md) |
+| **Governing ADR / Policy** | [SAR-ADR-001](../09-architecture-decisions/SAR-ADR-001.md) *(Reconciliation proposals: [SAR-ADR-003](../09-architecture-decisions/SAR-ADR-003.md), [SAR-ADR-005](../09-architecture-decisions/SAR-ADR-005.md))* |
 
 > **Non-Ratified Source-Derived Material:** Extracted from unratified source documents (`SRC-001`–`SRC-003`) and annotated with strategic review notes from `SRC-004` (`Proposed`). Requirements stated below reflect source specifications only and do not represent ratified SIDPA obligations or legal/regulatory compliance certification.
 

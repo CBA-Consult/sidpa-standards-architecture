@@ -6,7 +6,7 @@
 | **Document Role** | `Review Disposition Record` *(filename retained for continuity; ADR closure is **NOT** achieved)* |
 | **Target ADR** | [SAR-ADR-003: Manifest v1.0 Schema Reconciliation](./SAR-ADR-003.md) (`0.3.0-proposed`) |
 | **Board Decision Ref** | `D4` (`SRC-004` Sec. 15, p. 17) & `SAR-UD-008` |
-| **Version** | `0.2.0` |
+| **Version** | `0.2.1` |
 | **Review Date** | `2026-12-15` |
 | **Governing Policy** | [GOVERNANCE.md](../GOVERNANCE.md), [SAR-ADR-002](./SAR-ADR-002.md) |
 
@@ -39,7 +39,20 @@
 
 ---
 
-## 3. Formal Review & Approval Evidence Table
+## 3. Open Specification-Completeness Observations (`39bb5d2` Follow-Up Review)
+
+The four observations below do not reopen the overall direction of `SAR-ADR-003`, and must be resolved by `WG-2`/`WG-3` prior to `Candidate Standard` promotion:
+
+| Area | Observation | Required Closure Action | Target |
+| :--- | :--- | :--- | :--- |
+| **TCB measurement representation** | Intel TDX references both `MRTD` and `RTMR[0–3]`, but Manifest v1.0 does not yet define the multi-measurement JSON object structure, field identity, or ordering. | Specify explicit measurement object structure (field names, register indices, and deterministic ordering) bound to `measurement_profile_id` and its platform interpretation. | `WG-2` Manifest v1.0.x / `SAR-SPEC-005` |
+| **NVIDIA profile** | Algorithm options (`SHA-256`/`SHA-384`) are listed, but exact GPU attestation evidence field and supported hardware SKUs remain unspecified. | Keep `nvidia-cc-attestation-v1` explicitly `[PROVISIONAL]` until `WG-2` defines and validates the attestation evidence field and SKU scope (`SAR-UD-020`). | `WG-2` (`SAR-UD-020`) |
+| **Replay & key epochs** | `seq_no` is primary ordering authority per signer key and key epoch, but epoch transition continuity/reset policy and new-epoch verifier validation are unspecified. | Specify how `seq_no` state carries or resets cleanly across key rotation and how the verifier validates a new `key_epoch` against the enclave key registry. | `WG-2` (`SAR-SPEC-005`) |
+| **Lineage extension envelope** | `lineage_schema_version` is reserved, but its format constraints and minimum envelope fields are not yet specified. | Define the minimal `lineage` JSON envelope and `lineage_schema_version` pattern (e.g., SemVer) while leaving parent-child and MCP semantics in [SAR-ADR-005](./SAR-ADR-005.md). | `WG-2` + `WG-3` (`SAR-ADR-003` / `SAR-ADR-005`) |
+
+---
+
+## 4. Formal Review & Approval Evidence Table
 
 | Review Body | Reviewer / Representative | Review Date | Evidence | Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -50,7 +63,7 @@
 
 ---
 
-## 4. Preserved Boundaries & Next Sequence
+## 5. Preserved Boundaries & Next Sequence
 
 - **What `IAF-102` / Manifest Signatures Do Not Prove:** A valid signature establishes key provenance and payload commitment since signing—not factual truth of execution claims (`SAR-SPEC-005` Sec. 3.3).
 - **Charter Governance Rule Attribution:** The `>66%` Board supermajority + multi-cloud interoperability rule in [METAMODEL.md](../01-architecture/METAMODEL.md) and [GOVERNANCE.md](../GOVERNANCE.md) remains explicitly attributed as a `Source-Extracted` Charter design rule (`SRC-001` Sec. 6.1) pending formal institutional constitution (`SAR-UD-002`).

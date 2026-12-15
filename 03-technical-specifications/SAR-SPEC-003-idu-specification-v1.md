@@ -11,7 +11,7 @@
 | **Version** | `0.1.0-draft` |
 | **Owner / Working Group** | `WG-3 (Intelligence Accounting Framework / IAF)` |
 | **Last Updated** | `2026-12-15` |
-| **Governing ADR / Policy** | [SAR-ADR-002](../09-architecture-decisions/SAR-ADR-002.md), [SAR-ADR-001](../09-architecture-decisions/SAR-ADR-001.md) |
+| **Governing ADR / Policy** | [SAR-ADR-002](../09-architecture-decisions/SAR-ADR-002.md), [SAR-ADR-001](../09-architecture-decisions/SAR-ADR-001.md) *(Reconciliation proposals: [SAR-ADR-004](../09-architecture-decisions/SAR-ADR-004.md), [SAR-ADR-005](../09-architecture-decisions/SAR-ADR-005.md))* |
 
 > **Non-Ratified Provisional Draft (`SAR-ADR-002`):** Consolidates `IDU` metering and waste isolation rules across `SRC-001`–`SRC-003`. Disputed semantics (`V`, `quality_score`, `W` dimensional units, and MCP waste attribution) carry `[PROVISIONAL]` markers and block Candidate promotion until resolved under Board Decision `D3` and `SAR-UD-013`/`014`.
 
