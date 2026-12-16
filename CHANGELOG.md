@@ -16,6 +16,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.7.4-phase3.4+src.1] - 2026-12-16 — SIDPA Economic Series, Pilot Charter & Quantitative Model Source Ingestion (`SRC-006`–`SRC-020`)
+
+### Added / Updated
+- **[00-institutional-governance/sources/](./00-institutional-governance/sources/) & [SOURCE_REGISTER.md](./00-institutional-governance/SOURCE_REGISTER.md) (`0.4.0`):** Ingested 15 supplied PDF source documents (`SRC-006`–`SRC-020`) as structured, page-indexed `Source-Extracted` (unratified) Markdown records covering:
+  - Implementation & Quantitative Walkthroughs: `SRC-006` (*SIDPA Worked Quantitative Model*, v1.0) and `SRC-007` (*SIDPA-A / SIDPA-B Pilot & Consortium Charter*, v1.0).
+  - SIDPA Economic Series Volumes I–V & Master Index: `SRC-008` (*Master Index & Cross-Volume Synthesis*, v1.0), `SRC-009` (Vol. IV *Registry, Clearing & Settlement*, v1.0), `SRC-011` (Vol. V *Intelligence Capital Markets Handbook*, v1.0), `SRC-012`/`013`/`020` (Vol. III *The SIDPA Constitution* v1.0, v1.1, v1.2), `SRC-014`/`016`/`018` (Vol. I *The Economics of Intelligence Infrastructure* v1.1, v1.0, and 2-page brief), and `SRC-015`/`017` (Vol. II *Intelligence Capital Economics* v1.0, v1.1).
+  - Executive Briefs: `SRC-010` (*Underwriting Intelligence Infrastructure with SIDPA*, v1.0) and `SRC-019` (*Supply, Demand, Pricing & Market Structure for Digital Labor*).
+- **[00-institutional-governance/README.md](./00-institutional-governance/README.md):** Updated `SOURCE_REGISTER.md` index range to `SRC-001`–`SRC-020`.
+- Frozen technical baseline (`0.7.4-phase3.4`), `STANDARDS_REGISTER.md` (`0` ratified domain standards), and `WP-4` remain unchanged.
+
+---
+
 ## [0.7.4-phase3.4+gov.2] - 2026-12-15 — Geographic Ceiling Arithmetic Patch (`SAR-GOV-004`)
 
 ### Fixed

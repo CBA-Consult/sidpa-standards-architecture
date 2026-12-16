@@ -19,7 +19,7 @@ This directory holds institutional governance artefacts supporting [GOVERNANCE.m
 
 ## Contents
 
-- [SOURCE_REGISTER.md](./SOURCE_REGISTER.md) — Controlled register of authoritative Phase 1 source documents (`SRC-001`–`SRC-005`).
+- [SOURCE_REGISTER.md](./SOURCE_REGISTER.md) — Controlled register of authoritative source documents (`SRC-001`–`SRC-020`).
 - [sources/](./sources/) — Page-indexed faithful ingestion records for each registered source.
 - [UNRESOLVED_DECISIONS.md](./UNRESOLVED_DECISIONS.md) — Active register distinguishing unresolved governance, scope, and technical discrepancies (`SAR-UD-001`–`SAR-UD-022`) from ratified baseline material.
 
