@@ -16,6 +16,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.7.4-phase3.4+docs.1] - 2026-12-16 — Root README Synchronization to Current Repository Status
+
+### Updated
+- **[README.md](./README.md):** Replaced stale Phase 1 (`0.2.0`, `SRC-001`–`003`, `SAR-UD-001`–`015`) orientation text with current repository status reflecting the frozen `0.7.4-phase3.4` technical convergence baseline (`SAR-ADR-001`–`005`, `SAR-SPEC-001`–`005`, `WP-1`–`WP-4` Gate 1 open, `SAR-TST-002-03` **BLOCKED**), ingested source register (`SRC-001`–`SRC-020`), `SAR-UD-001`–`SAR-UD-022`, `0` ratified domain standards, and direct entry links to the isolated institutional governance & Board recruitment package (`SAR-GOV-002`–`004`).
+- Preserved technical baseline (`0.7.4-phase3.4`), `SRC-001`–`SRC-020`, `STANDARDS_REGISTER.md`, and `WP-4` unmodified.
+
+---
+
 ## [0.7.4-phase3.4+src.1] - 2026-12-16 — SIDPA Economic Series, Pilot Charter & Quantitative Model Source Ingestion (`SRC-006`–`SRC-020`)
 
 ### Added / Updated
